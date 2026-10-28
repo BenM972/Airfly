@@ -47,6 +47,9 @@ Foil 70/100/500€ | Wing 40/60/290€ | Foil + wing 110/160/800€
 Planche de surf 30/40/180€ | Harnais 15/20/80€ | Barre seule 15/20/80€ | Leash seul 5/8/35€ | Pompe seule 5/8/35€
 Contrat à signer, pièce d'identité laissée en dépôt de garantie, pas d'assurance accident incluse
 
+## HORAIRES (école et boutique)
+Mercredi et dimanche : 9h-13h | Jeudi, vendredi, samedi : 9h-12h30 et 13h45-18h | Lundi et mardi : fermé
+
 ## SHOP
 - Deux univers : Textile (t-shirts, hoodies, shorts, lycras, tops techniques, casquettes) et Matériel (kitesurf, kite/wing foil, planches, harnais, accessoires)
 - Marques : Salty Crew et autres marques surf/glisse

@@ -15,6 +15,7 @@ const navLinks = [
 const hours = [
   { day: "Mercredi & Dimanche", time: "9h — 13h" },
   { day: "Jeudi — Samedi", time: "9h — 12h30 / 13h45 — 18h" },
+  { day: "Lundi & Mardi", time: "Fermé" },
 ];
 
 export default function Footer() {

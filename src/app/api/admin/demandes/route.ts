@@ -9,6 +9,8 @@ import {
   boutiquePrete,
   ecoleAnnulee,
   ecoleConfirmee,
+  estLocation,
+  objetDemande,
   dateEnClair,
 } from "@/lib/emails/modeles";
 
@@ -148,7 +150,7 @@ function composerCourriel({
   if (origine === "ecole") {
     const d = demande as unknown as Parameters<typeof ecoleConfirmee>[0];
     if (statut === "annulee") {
-      return { sujet: "Votre demande de cours — Airfly", html: ecoleAnnulee(d), piecesJointes: [] };
+      return { sujet: `Votre demande de ${objetDemande(d)} — Airfly`, html: ecoleAnnulee(d), piecesJointes: [] };
     }
     // SEQUENCE doit croitre a chaque reprogrammation, sinon les agendas
     // ignorent la mise a jour et gardent l'ancienne date. Les secondes ecoulees
@@ -156,14 +158,18 @@ function composerCourriel({
     // de 2^31 qu'impose la norme.
     const sequence = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 1000);
     return {
-      sujet: reprogrammation
-        ? `Votre cours est reprogramme — ${dateEnClair(dateConfirmee)}`
-        : `Cours confirme — ${dateEnClair(dateConfirmee)}`,
+      sujet: estLocation(d)
+        ? reprogrammation
+          ? `Votre location est reprogrammee — ${dateEnClair(dateConfirmee)}`
+          : `Location confirmee — ${dateEnClair(dateConfirmee)}`
+        : reprogrammation
+          ? `Votre cours est reprogramme — ${dateEnClair(dateConfirmee)}`
+          : `Cours confirme — ${dateEnClair(dateConfirmee)}`,
       html: ecoleConfirmee(d, dateConfirmee ?? "", creneauConfirme ?? "", reprogrammation),
       piecesJointes: dateConfirmee
         ? [
             {
-              filename: "cours-airfly.ics",
+              filename: estLocation(d) ? "location-airfly.ics" : "cours-airfly.ics",
               content: Buffer.from(
                 evenementCours({
                   id: String(demande.id),

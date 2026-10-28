@@ -35,6 +35,7 @@ const CONTACT = {
 const HORAIRES = [
   ["Mercredi & Dimanche", "9h — 13h"],
   ["Jeudi — Samedi", "9h — 12h30 / 13h45 — 18h"],
+  ["Lundi & Mardi", "Ferme"],
 ];
 
 /**

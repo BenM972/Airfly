@@ -3,7 +3,7 @@ import { getSupabase } from "@/lib/supabase";
 import { guardFormSubmission } from "@/lib/formGuard";
 import { isHoneypotFilled } from "@/lib/honeypot";
 import { getResend, mailBcc, mailFrom, mailTo } from "@/lib/email";
-import { ecoleAccuse, ecoleInterne } from "@/lib/emails/modeles";
+import { ecoleAccuse, ecoleInterne, objetDemande } from "@/lib/emails/modeles";
 import { requireAdmin } from "@/lib/adminAuth";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -175,7 +175,7 @@ export async function POST(req: NextRequest) {
       await getResend().emails.send({
         from: mailFrom(),
         to: submission.email,
-        subject: "Votre demande de cours — Airfly",
+        subject: `Votre demande de ${objetDemande(submission)} — Airfly`,
         html: ecoleAccuse(pourModele),
       });
     } catch (emailErr) {

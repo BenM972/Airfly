@@ -154,6 +154,18 @@ html.halloween .accent-\[\#FF0080\] { accent-color: var(--hw-orange); }
 html.halloween .decoration-\[\#FF0080\] { text-decoration-color: var(--hw-orange); }
 html.halloween .focus-visible\:ring-\[\#FF0080\]:focus-visible { --tw-ring-color: var(--hw-orange); }
 
+/* Choix coches des formulaires (duree, creneau, materiel, prestation) : les
+   fonds clairs sont passes en nuit plus haut, et la nuance cochee se perdait.
+   :has(:checked) donne a ces regles une specificite superieure. */
+html.halloween :is(.has-\[\:checked\]\:bg-\[\#FF0080\], .has-\[\:checked\]\:bg-gray-900):has(:checked) {
+  background-color: var(--hw-orange);
+  border-color: var(--hw-orange);
+  color: #fff;
+}
+html.halloween .has-\[\:checked\]\:border-\[\#FF0080\]:has(:checked) {
+  border-color: var(--hw-orange);
+}
+
 /* ---------- Champs de formulaire ---------- */
 html.halloween :is(input, textarea, select):not([type="radio"], [type="checkbox"]) {
   background-color: var(--hw-surface);
