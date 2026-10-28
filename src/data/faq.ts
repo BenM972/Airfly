@@ -1,4 +1,5 @@
 import { tarifs } from "./tarifs";
+import { location } from "./location";
 
 /**
  * Questions frequentes de l'ecole — source unique de la page et du JSON-LD.
@@ -17,11 +18,8 @@ import { tarifs } from "./tarifs";
  * nombre de cours pour etre autonome, location de materiel — ont ete posees et
  * repondues le 17 septembre 2026, et ajoutees ensuite.
  *
- * La reponse sur la location ne donne aucun tarif : la grille n'existe pas
- * encore. Elle renvoie au telephone et au formulaire, et ne promet pas de date
- * de publication — une promesse datee vieillit mal, comme l'a montre la ligne
- * de fermeture ecrite en dur dans /llms.txt. Quand la grille sera connue, la
- * location meritera sa propre section, pas seulement une reponse.
+ * La grille de location est connue depuis le 28 octobre 2026 : elle a sa
+ * section sur /ecole, et la reponse ci-dessous lit ses prix dans `location.ts`.
  *
  * Les prix sont lus dans `tarifs.ts` pour la meme raison qu'ailleurs : un prix
  * recopie a la main finit par contredire la grille affichee, et le balisage
@@ -30,6 +28,9 @@ import { tarifs } from "./tarifs";
 
 const prix = (discipline: keyof typeof tarifs, label: string) =>
   tarifs[discipline].find((t) => t.label === label)?.price ?? "sur demande";
+
+const loyer = (materiel: string) =>
+  location.flatMap((f) => f.lignes).find((l) => l.materiel === materiel)?.journee ?? "sur demande";
 
 export type QuestionFrequente = { question: string; reponse: string };
 
@@ -42,7 +43,7 @@ export const questionsFrequentes: QuestionFrequente[] = [
   {
     question: "Quels sports Airfly enseigne-t-il ?",
     reponse:
-      "Airfly enseigne trois disciplines à Pointe Faula : le kitesurf, le wingfoil et le kitefoil. Chacune dispose de ses propres formules — cours collectif, cours solo, cours duo — ainsi que de séances tractées derrière bateau ou sur simulateur, qui permettent de progresser même sans vent.",
+      "Airfly enseigne trois disciplines à Pointe Faula : le kitesurf, le wingfoil et le kitefoil. Chacune dispose de ses propres formules — cours collectif, cours solo, cours duo — ainsi que de séances tractées derrière bateau, en foil ou en twin tip, qui permettent de progresser même sans vent.",
   },
   {
     question: "Combien coûte un cours de kitesurf à la Martinique chez Airfly ?",
@@ -91,7 +92,7 @@ export const questionsFrequentes: QuestionFrequente[] = [
   {
     question: "Airfly loue-t-il du matériel de kitesurf ou de wingfoil ?",
     reponse:
-      "Oui, Airfly propose de la location de matériel sur le spot de Pointe Faula. Les tarifs et les disponibilités varient selon la saison et le matériel demandé : ils sont communiqués sur demande, par téléphone au +596 596 76 25 31 ou depuis le formulaire de contact du site.",
+      `Oui, Airfly loue du matériel sur le spot de Pointe Faula, aux kiteurs autonomes et sous réserve de disponibilité. Une aile de kite coûte ${loyer("Aile de kite")} la journée, une aile avec sa planche ${loyer("Aile + planche")}, un foil avec sa wing ${loyer("Foil + wing")}. Une pièce d'identité est laissée en dépôt de garantie.`,
   },
   {
     question: "Comment acheter du matériel dans le surf shop Airfly ?",

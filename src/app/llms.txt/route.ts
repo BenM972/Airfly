@@ -1,5 +1,6 @@
 import { getFermeture } from "@/data/fermeture";
 import { disciplines, tarifs, options } from "@/data/tarifs";
+import { location, NIVEAU_REQUIS } from "@/data/location";
 import { questionsFrequentes } from "@/data/faq";
 
 /**
@@ -29,6 +30,14 @@ function grille(): string {
     .join("\n\n");
 }
 
+function grilleLocation(): string {
+  const lignes = location
+    .flatMap((f) => f.lignes)
+    .map((l) => `- ${l.materiel} — ${l.demiJournee} la demi-journee, ${l.journee} la journee, ${l.semaine} les 7 journees`)
+    .join("\n");
+  return `${NIVEAU_REQUIS}\n\n${lignes}`;
+}
+
 export function GET() {
   const fermeture = getFermeture();
   const fermetureBloc = fermeture
@@ -52,7 +61,7 @@ ${fermetureBloc}
 ## Pages
 
 - [Accueil](${SITE_URL}/) : presentation de l'ecole, du spot et de la boutique.
-- [Ecole de glisse](${SITE_URL}/ecole) : cours de kitesurf, wingfoil et kitefoil, tarifs, reservation.
+- [Ecole de glisse](${SITE_URL}/ecole) : cours de kitesurf, wingfoil et kitefoil, tarifs, location de materiel, reservation.
 - [Surf shop](${SITE_URL}/shop) : materiel de kitesurf et de wingfoil, textile de glisse, soins solaires.
 
 ## Tarifs des cours
@@ -63,8 +72,16 @@ ${grille()}
 
 ${options.map((o) => `- ${o.label} — ${o.detail}${o.price ? ` — ${o.price}` : " — prix sur demande"}`).join("\n")}
 
-Une licence FFVL ou FFV est requise (assurance RC incluse). Une assurance
-personnelle couvrant la pratique du kitesurf est egalement acceptee.
+Ces tarifs n'incluent pas la licence. Une assurance en responsabilite civile
+couvrant la pratique est obligatoire (licence FFVL possible sur intranet.ffvl.fr,
+code ecole 21908).
+
+## Location de materiel
+
+${grilleLocation()}
+
+Contrat de location a signer, piece d'identite laissee en depot de garantie,
+aucune assurance individuelle accident incluse.
 
 ## Questions frequentes
 
