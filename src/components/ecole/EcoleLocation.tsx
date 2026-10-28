@@ -1,5 +1,6 @@
 import SectionTitle from "../SectionTitle";
 import { location, DUREES, NIVEAU_REQUIS, conditionsLocation } from "@/data/location";
+import EcoleLocationDemande from "./EcoleLocationDemande";
 
 /**
  * Grille de location, rendue cote serveur : les prix sont dans le HTML servi,
@@ -82,23 +83,17 @@ export default function EcoleLocation() {
           ))}
         </ul>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-3 mt-10">
-          <a
-            href="tel:+596596762531"
-            className="border border-gray-900 text-gray-900 text-center uppercase tracking-widest text-sm px-8 py-4 hover:bg-gray-900 hover:text-white transition-colors duration-300"
-            style={{ fontFamily: "Mirloanne, serif" }}
-          >
-            Appeler l&apos;ecole
-          </a>
-          <a
-            href="https://wa.me/596696416727"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#FF0080] border border-[#FF0080] text-white text-center uppercase tracking-widest text-sm px-8 py-4 hover:bg-white hover:text-[#FF0080] transition-colors duration-300"
-            style={{ fontFamily: "Mirloanne, serif" }}
-          >
-            Reserver sur WhatsApp
-          </a>
+        <div className="mt-12 max-w-2xl mx-auto">
+          <EcoleLocationDemande />
+          <p className="mt-6 text-center text-gray-500 text-base" style={{ fontFamily: "var(--font-cormorant)" }}>
+            Plus simple par téléphone ?{" "}
+            <a href="tel:+596596762531" className="text-[#FF0080] underline underline-offset-4">Appelez l&apos;école</a>
+            {" "}ou{" "}
+            <a href="https://wa.me/596696416727" target="_blank" rel="noopener noreferrer" className="text-[#FF0080] underline underline-offset-4">
+              écrivez-nous sur WhatsApp
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>

@@ -45,10 +45,22 @@ type DemandeEcole = {
   message?: string | null;
 };
 
+/**
+ * Les demandes de location passent par le meme circuit que les cours, avec
+ * "Location" pour discipline. Seuls les mots changent : un loueur autonome n'a
+ * ni moniteur ni creneau de cours, mais une piece d'identite a laisser.
+ */
+export const DISCIPLINE_LOCATION = "Location";
+
+export const estLocation = (d: { discipline?: unknown }) => d.discipline === DISCIPLINE_LOCATION;
+
+/** "location" ou "cours", pour les sujets et les phrases. */
+export const objetDemande = (d: { discipline?: unknown }) => (estLocation(d) ? "location" : "cours");
+
 /** Vers la boutique, a la reception d'une demande de cours. */
 export function ecoleInterne(d: DemandeEcole, recuLe: string): string {
   return enveloppe({
-    titre: "Nouvelle demande de cours",
+    titre: `Nouvelle demande de ${objetDemande(d)}`,
     preheader: `${d.prenom} ${d.nom} — ${d.discipline}, ${d.prestation}`,
     corps:
       paragraphe(`Recue le ${escapeHtml(recuLe)}.`) +
@@ -72,20 +84,29 @@ export function ecoleInterne(d: DemandeEcole, recuLe: string): string {
 
 /** Vers le client, a la reception de sa demande. Accuse de reception, rien de plus. */
 export function ecoleAccuse(d: DemandeEcole): string {
+  const location = estLocation(d);
   return enveloppe({
     titre: `Bien recu, ${d.prenom}`,
-    preheader: "Votre demande de cours nous est parvenue, on revient vers vous sous 24 h.",
+    preheader: `Votre demande de ${objetDemande(d)} nous est parvenue, on revient vers vous sous 24 h.`,
     corps:
-      paragraphe("Votre demande de cours nous est bien parvenue. On la regarde et on revient vers vous sous 24 heures pour confirmer la date et le creneau.") +
+      paragraphe(
+        location
+          ? "Votre demande de location nous est bien parvenue. On la regarde et on revient vers vous sous 24 heures pour confirmer la disponibilite du materiel."
+          : "Votre demande de cours nous est bien parvenue. On la regarde et on revient vers vous sous 24 heures pour confirmer la date et le creneau."
+      ) +
       encadre(
         `<strong>${escapeHtml(d.discipline)} — ${escapeHtml(d.prestation)}</strong>` +
           (d.date_souhaitee
             ? `<br><span style="color:#6b7280">Souhait : ${escapeHtml(dateEnClair(d.date_souhaitee))}${d.creneau ? `, ${escapeHtml(d.creneau).toLowerCase()}` : ""}</span>`
             : "")
       ) +
-      paragraphe("Rien n'est encore reserve a ce stade : nous verifions la disponibilite du moniteur et les conditions de vent, puis nous vous envoyons la confirmation.") +
+      paragraphe(
+        location
+          ? "Rien n'est encore reserve a ce stade : nous verifions que le materiel est disponible a ces dates, puis nous vous envoyons la confirmation."
+          : "Rien n'est encore reserve a ce stade : nous verifions la disponibilite du moniteur et les conditions de vent, puis nous vous envoyons la confirmation."
+      ) +
       paragraphe("Une question d'ici la ? Repondez simplement a ce message.") +
-      mentionDiscrete("Vous recevez ce courriel parce qu'une demande de cours a ete faite avec votre adresse sur airfly972.com."),
+      mentionDiscrete(`Vous recevez ce courriel parce qu'une demande de ${objetDemande(d)} a ete faite avec votre adresse sur airfly972.com.`),
   });
 }
 
@@ -96,7 +117,10 @@ export function ecoleConfirmee(
   creneauConfirme: string,
   reprogrammation: boolean
 ): string {
-  const titre = reprogrammation ? `Votre cours est reprogramme` : `C'est confirme, ${d.prenom} !`;
+  const location = estLocation(d);
+  const titre = reprogrammation
+    ? location ? "Votre location est reprogrammee" : "Votre cours est reprogramme"
+    : `C'est confirme, ${d.prenom} !`;
   return enveloppe({
     titre,
     preheader: `${dateEnClair(dateConfirmee)}${creneauConfirme ? `, ${creneauConfirme.toLowerCase()}` : ""}`,
@@ -104,16 +128,19 @@ export function ecoleConfirmee(
     corps:
       paragraphe(
         reprogrammation
-          ? "Votre cours a ete deplace. Voici la nouvelle date retenue :"
-          : "Votre cours est confirme. Voici les details :"
+          ? location ? "Votre location a ete deplacee. Voici la nouvelle date retenue :" : "Votre cours a ete deplace. Voici la nouvelle date retenue :"
+          : location ? "Votre location est confirmee. Voici les details :" : "Votre cours est confirme. Voici les details :"
       ) +
       encadre(
         `<strong>${escapeHtml(d.discipline)} — ${escapeHtml(d.prestation)}</strong><br>` +
           `${escapeHtml(dateEnClair(dateConfirmee))}` +
           (creneauConfirme ? `<br>${escapeHtml(creneauConfirme)}` : "")
       ) +
-      paragraphe("Rendez-vous a l'ecole, sur la plage de Pointe Faula. Prevoyez maillot, serviette et creme solaire — on fournit tout le materiel.") +
-      paragraphe("Le vent decide parfois autrement : en cas de conditions impraticables, on vous appelle pour decaler.") +
+      (location
+        ? paragraphe("Rendez-vous a l'ecole, sur la plage de Pointe Faula. Apportez une piece d'identite : elle reste en depot de garantie pendant toute la location, et un contrat est a signer sur place.") +
+          paragraphe("Aucune assurance individuelle accident n'est incluse dans la location.")
+        : paragraphe("Rendez-vous a l'ecole, sur la plage de Pointe Faula. Prevoyez maillot, serviette et creme solaire — on fournit tout le materiel.") +
+          paragraphe("Le vent decide parfois autrement : en cas de conditions impraticables, on vous appelle pour decaler.")) +
       mentionDiscrete("Un empechement ? Repondez a ce message ou appelez-nous, on trouvera une autre date."),
   });
 }
@@ -121,13 +148,17 @@ export function ecoleConfirmee(
 /** Vers le client, quand la boutique annule. */
 export function ecoleAnnulee(d: DemandeEcole): string {
   return enveloppe({
-    titre: "Votre demande de cours",
+    titre: `Votre demande de ${objetDemande(d)}`,
     preheader: "Nous ne pouvons malheureusement pas donner suite.",
     corps:
       paragraphe(`Bonjour ${escapeHtml(d.prenom)},`) +
       paragraphe(`Nous ne pouvons malheureusement pas donner suite a votre demande de ${escapeHtml(d.discipline)} — ${escapeHtml(d.prestation)}.`) +
-      paragraphe("Cela tient le plus souvent a la disponibilite des moniteurs sur la periode demandee. N'hesitez pas a nous rappeler pour trouver un autre creneau, souvent une autre semaine suffit.") +
-      bouton("Faire une nouvelle demande", `${SITE}/ecole#reservation`) +
+      paragraphe(
+        estLocation(d)
+          ? "Le materiel demande n'est pas disponible sur cette periode. N'hesitez pas a nous rappeler : une autre taille ou d'autres dates conviennent souvent."
+          : "Cela tient le plus souvent a la disponibilite des moniteurs sur la periode demandee. N'hesitez pas a nous rappeler pour trouver un autre creneau, souvent une autre semaine suffit."
+      ) +
+      bouton("Faire une nouvelle demande", `${SITE}/ecole#${estLocation(d) ? "location" : "reservation"}`) +
       mentionDiscrete("Rien ne vous a ete facture : aucune demande faite sur le site n'entraine de paiement."),
   });
 }

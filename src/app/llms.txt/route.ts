@@ -64,6 +64,12 @@ ${fermetureBloc}
 - [Ecole de glisse](${SITE_URL}/ecole) : cours de kitesurf, wingfoil et kitefoil, tarifs, location de materiel, reservation.
 - [Surf shop](${SITE_URL}/shop) : materiel de kitesurf et de wingfoil, textile de glisse, soins solaires.
 
+## Horaires
+
+- Mercredi et dimanche : 9h — 13h
+- Jeudi, vendredi et samedi : 9h — 12h30 et 13h45 — 18h
+- Lundi et mardi : ferme
+
 ## Tarifs des cours
 
 ${grille()}
