@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ShopProductCard from "./ShopProductCard";
 import OccasionTable from "./OccasionTable";
+import Link from "next/link";
 import type { WCCategory, WCProduct } from "@/lib/woocommerce";
 import { CATEGORY_MAP, SLUG_OCCASION, UNIVERS, estOccasion, type Univers } from "@/lib/shop-categories";
 
@@ -260,6 +261,24 @@ export default function ShopCatalogue({ initialCategory, products, categories }:
             {/* Occasion se lit en tableau. La grille reste montee mais masquee :
                 ses liens vers les fiches demeurent dans le HTML servi, pour
                 la meme raison que ci-dessus. */}
+            {/* Le materiel s'achete ici, mais il se loue aussi a l'ecole :
+                l'essayer avant de l'acheter est un argument de vente. */}
+            {(activeCategory === "materiel" || activeCategory === "occasion") && (
+              <Link
+                href="/ecole#location"
+                className="group mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#FF0080]/30 bg-[#FF0080]/5 px-5 py-4 hover:border-[#FF0080] transition-colors duration-300"
+              >
+                <span className="text-gray-800 text-base" style={{ fontFamily: "var(--font-cormorant)" }}>
+                  Envie d&apos;essayer avant d&apos;acheter ? Aile, planche, foil et wing se louent aussi sur le spot.
+                </span>
+                <span
+                  className="text-[#FF0080] uppercase tracking-widest text-xs whitespace-nowrap group-hover:translate-x-1 transition-transform duration-300"
+                  style={{ fontFamily: "Mirloanne, serif" }}
+                >
+                  Voir la location →
+                </span>
+              </Link>
+            )}
             {activeCategory === "occasion" && filtered.length > 0 && (
               <OccasionTable products={filtered} />
             )}

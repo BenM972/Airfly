@@ -2,6 +2,15 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { location } from "@/data/location";
+
+// Prix d'appel de la location : la demi-journee la moins chere hors accessoires
+// (aile, planche, foil, wing, surf), lue dans la grille.
+const desLocation = location
+  .filter((f) => f.famille !== "Surf & accessoires")
+  .flatMap((f) => f.lignes)
+  .reduce((min, l) => Math.min(min, Number.parseInt(l.demiJournee, 10)), Infinity);
 
 export default function EcoleHero() {
   return (
@@ -40,8 +49,29 @@ export default function EcoleHero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          Kitesurf · Wingfoil · Kitefoil — tous niveaux, tous âges
+          Kitesurf · Wingfoil · Kitefoil — cours tous niveaux, tous âges, et location de matériel sur le spot
         </motion.p>
+        <motion.div
+          className="mt-8 flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-none sm:w-auto"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+        >
+          <Link
+            href="#reservation"
+            className="bg-[#FF0080] border border-[#FF0080] text-white text-center uppercase tracking-widest text-sm px-8 py-3.5 hover:bg-white hover:text-[#FF0080] transition-colors duration-300"
+            style={{ fontFamily: "Mirloanne, serif" }}
+          >
+            Reserver un cours
+          </Link>
+          <Link
+            href="#location"
+            className="border border-white text-white text-center uppercase tracking-widest text-sm px-8 py-3.5 hover:bg-white hover:text-black transition-colors duration-300"
+            style={{ fontFamily: "Mirloanne, serif" }}
+          >
+            Louer du materiel · des {desLocation} €
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

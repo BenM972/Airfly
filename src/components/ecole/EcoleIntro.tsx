@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 
 const atouts = [
   { icon: "◆", title: "3 eleves max", desc: "Chaque session est limitée pour garantir un suivi personnalisé et une sécurité optimale." },
@@ -39,6 +40,16 @@ export default function EcoleIntro() {
             Notre école évolue sur les hauts fonds de Massy Massy, un spot exceptionnel : eau plate,
             fond sableux, alizés réguliers entre 12 et 20 nœuds. Les conditions idéales pour apprendre
             vite, progresser sereinement et, surtout, <strong className="text-gray-900">prendre du plaisir</strong>.
+          </p>
+          <p
+            className="text-gray-700 text-lg leading-relaxed mt-5"
+            style={{ fontFamily: "var(--font-cormorant)" }}
+          >
+            Déjà autonome ? Venez sans rien : on vous{" "}
+            <Link href="#location" className="text-[#FF0080] underline underline-offset-4">
+              loue aile, planche, foil ou wing
+            </Link>{" "}
+            directement sur le spot, à la demi-journée, à la journée ou à la semaine.
           </p>
         </motion.div>
 

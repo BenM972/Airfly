@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
@@ -35,7 +36,12 @@ export default function AboutSection() {
               Ici, les cours ne dépassent jamais 3 élèves. Chaque session est encadrée par un
               moniteur diplômé, accompagné d'un bateau de sécurité. Vous évoluez sur des eaux peu
               profondes, protégés par un récif coralien, portés par des alizés constants — les
-              conditions idéales pour progresser sereinement, quel que soit votre niveau.
+              conditions idéales pour progresser sereinement, quel que soit votre niveau. Et le jour
+              où vous naviguez en autonomie, on vous{" "}
+              <Link href="/ecole#location" className="text-[#FF0080] underline underline-offset-4">
+                loue le matériel sur place
+              </Link>{" "}
+              : aile, planche, foil, wing ou planche de surf, à la demi-journée comme à la semaine.
             </p>
             <p>
               Notre engagement, c'est votre tranquillité d'esprit. On répond présent — par

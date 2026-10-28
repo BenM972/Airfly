@@ -17,7 +17,7 @@ import { faqSchema, schoolServiceSchema, videoSchema } from "@/lib/schema";
 // s'agit d'une ecole : le prefixe etait redondant, et aucun mot-cle n'est perdu.
 const title = "Cours de kitesurf, wingfoil et kitefoil";
 const description =
-  "Apprenez le kitesurf, le wingfoil et le kitefoil à Pointe Faula, Le Vauclin. Moniteurs diplômés FFVL/FFV, 3 élèves maximum, bateau de sécurité et matériel fourni.";
+  "Cours de kitesurf, wingfoil et kitefoil à Pointe Faula, Le Vauclin : 3 élèves max, bateau de sécurité. Location d'aile, planche, foil et wing sur le spot.";
 
 export const metadata: Metadata = {
   title,

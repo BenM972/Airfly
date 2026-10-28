@@ -29,7 +29,7 @@ export default function EcoleTarifs() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="bg-gray-950 py-24 px-6 md:px-16" ref={ref}>
+    <section id="tarifs" className="bg-gray-950 py-24 px-6 md:px-16 scroll-mt-20" ref={ref}>
       <div className="max-w-4xl mx-auto">
 
         <SectionTitle title="Tarifs" className="mb-12 [&_h2]:text-white [&_span]:text-white" />
@@ -205,13 +205,20 @@ export default function EcoleTarifs() {
         </p>
 
         {/* CTA */}
-        <div className="flex justify-center">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="#reservation"
             className="border border-white text-white uppercase tracking-widest text-sm px-10 py-4 hover:bg-white hover:text-black transition-colors duration-300"
             style={{ fontFamily: "Mirloanne, serif" }}
           >
             Reserver un cours
+          </Link>
+          <Link
+            href="#location"
+            className="text-white/70 hover:text-white uppercase tracking-widest text-sm px-6 py-4 underline underline-offset-8 decoration-[#FF0080]"
+            style={{ fontFamily: "Mirloanne, serif" }}
+          >
+            Deja autonome ? Louer du materiel
           </Link>
         </div>
 
