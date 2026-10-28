@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import HoneypotField from "../HoneypotField";
-import { location, DUREES, type LigneLocation } from "@/data/location";
+import { location, packs, DUREES, type LigneLocation } from "@/data/location";
 
 /**
  * Demande de location. Elle emprunte le circuit des demandes de cours
@@ -25,6 +25,24 @@ const PRIX: Record<Duree, keyof Omit<LigneLocation, "materiel">> = {
 
 const montant = (prix: string) => Number.parseInt(prix, 10) || 0;
 
+/**
+ * Remplace par le pack les elements qui le composent, quand ils sont tous
+ * coches : le client paie le tarif pack sans avoir a le chercher.
+ */
+function regrouper(choix: string[]): string[] {
+  let resultat = choix;
+  for (const { pack, elements } of packs) {
+    if (elements.every((e) => resultat.includes(e))) {
+      resultat = [...resultat.filter((m) => !(elements as readonly string[]).includes(m)), pack];
+    }
+  }
+  return resultat;
+}
+
+/** Le pack qui contient deja ce materiel, s'il est coche. */
+const packQuiContient = (materiel: string, choix: string[]) =>
+  packs.find((p) => (p.elements as readonly string[]).includes(materiel) && choix.includes(p.pack))?.pack;
+
 const inputClass = "w-full border border-gray-200 bg-[#f5f0e8] px-4 py-3 text-gray-900 focus:outline-none focus:border-[#FF0080] transition-colors";
 const labelClass = "block text-xs uppercase tracking-widest text-gray-500 mb-2";
 const mirloanne = { fontFamily: "Mirloanne, serif" };
@@ -42,8 +60,25 @@ export default function EcoleLocationDemande() {
     .filter((l) => choix.includes(l.materiel))
     .reduce((total, l) => total + montant(l[PRIX[duree]]), 0);
 
-  const basculer = (materiel: string) =>
-    setChoix((c) => (c.includes(materiel) ? c.filter((m) => m !== materiel) : [...c, materiel]));
+  const [infoPack, setInfoPack] = useState("");
+
+  const basculer = (materiel: string) => {
+    if (choix.includes(materiel)) {
+      setChoix(choix.filter((m) => m !== materiel));
+      setInfoPack("");
+      return;
+    }
+    // Element deja compris dans un pack coche : rien a ajouter.
+    const inclus = packQuiContient(materiel, choix);
+    if (inclus) {
+      setInfoPack(`${materiel} est déjà compris dans le pack « ${inclus} ».`);
+      return;
+    }
+    const suivant = regrouper([...choix, materiel]);
+    const pack = suivant.find((m) => !choix.includes(m) && m !== materiel);
+    setChoix(suivant);
+    setInfoPack(pack ? `Regroupé au tarif pack « ${pack} », plus avantageux.` : "");
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -137,6 +172,11 @@ export default function EcoleLocationDemande() {
             </div>
           ))}
         </div>
+        {infoPack && (
+          <p className="mt-3 text-[#FF0080] text-sm" style={cormorant} role="status">
+            {infoPack}
+          </p>
+        )}
       </fieldset>
 
       {/* Duree */}

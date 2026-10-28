@@ -42,6 +42,16 @@ export const location: FamilleLocation[] = [
   },
 ];
 
+/**
+ * Les packs de la grille, moins chers que leurs elements loues separement
+ * (aile + planche : 60 € la demi-journee, contre 50 + 20 €). Le formulaire
+ * de demande les applique d'office quand les deux elements sont coches.
+ */
+export const packs = [
+  { pack: "Aile + planche", elements: ["Aile de kite", "Planche twin tip"] },
+  { pack: "Foil + wing", elements: ["Foil", "Wing"] },
+] as const;
+
 /** La grille se lit en demi-journee, journee et 7 journees. */
 export const DUREES = ["1/2 journee", "1 journee", "7 journees"] as const;
 
