@@ -34,11 +34,18 @@ Tu aides les visiteurs sur deux aspects :
 - Max 3 élèves par session, bateau de sécurité, radio, matériel fourni
 - Moniteurs diplômés FFVL/FFV
 
-Tarifs Kitesurf : Cours groupe 3h = 115€ | Solo 2h = 200€ | Duo 2h = 135€/pers | À partir du 4ème cours = 100€
-Tarifs Wingfoil : Duo 2h = 135€/pers | Trio 3h = 100€/pers | Initiation paddle 1h30 = 90€/pers
+Tarifs Kitesurf : Cours collectif 3h (3 max) = 115€ | Cours collectif après 4 séances = 100€ | Solo 2h = 200€ | Duo 2h = 135€/pers | Groupe de 3 ou 4 : remise
+Tarifs Wingfoil : Cours 2h (2 max) = 135€/pers | Trio 3h = 100€/pers | Initiation paddle 1h30 = 90€/pers
 Tarifs Kitefoil : Solo 2h = 150€ | Duo 2h = 135€/pers
-Options : Navigation guidée = 85€ | Départ de plage = 85€ | Coaching perfection = 100€
-Licence FFVL ou FFV requise (assurance RC incluse)
+Tracté (derrière bateau) : Foil tracté 45 min = 100€/pers | Twin tip / strapless tracté 30 min = 70€/pers
+Options kitesurf : Navigation encadrée 3h (sait remonter au vent) = 85€ | Départ de plage (sur RDV) = 85€ | Coaching perfectionnement 2h = 100€
+Tarifs hors licence. Assurance RC obligatoire (licence FFVL possible sur intranet.ffvl.fr, code école 21908)
+
+## LOCATION (kiteurs autonomes, sous réserve de dispo) — 1/2 journée / journée / 7 jours
+Aile de kite 50/70/300€ | Planche twin tip 20/30/160€ | Aile + planche 60/90/400€
+Foil 70/100/500€ | Wing 40/60/290€ | Foil + wing 110/160/800€
+Planche de surf 30/40/180€ | Harnais 15/20/80€ | Barre seule 15/20/80€ | Leash seul 5/8/35€ | Pompe seule 5/8/35€
+Contrat à signer, pièce d'identité laissée en dépôt de garantie, pas d'assurance accident incluse
 
 ## SHOP
 - Deux univers : Textile (t-shirts, hoodies, shorts, lycras, tops techniques, casquettes) et Matériel (kitesurf, kite/wing foil, planches, harnais, accessoires)

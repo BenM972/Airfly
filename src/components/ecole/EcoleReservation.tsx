@@ -4,29 +4,22 @@ import { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import SectionTitle from "../SectionTitle";
 import HoneypotField from "../HoneypotField";
+import { disciplines, tarifs, options } from "@/data/tarifs";
 
 
 const niveaux = ["Débutant", "Intermédiaire", "Avancé"];
 
-const prestations: Record<string, { label: string; detail: string; price: string }[]> = {
-  Kitesurf: [
-    { label: "Cours collectif", detail: "3h · 3 eleves max", price: "115 €" },
-    { label: "Cours solo", detail: "2h · encadrement exclusif", price: "200 €" },
-    { label: "Cours duo", detail: "2h · groupe constitue uniquement", price: "135 € / pers." },
-    { label: "Tracte / Simulateur", detail: "Waterstart & equilibre foil sans kite", price: "Sur demande" },
-  ],
-  Wingfoil: [
-    { label: "Cours collectif", detail: "2h · eleves individuels bienvenus", price: "135 € / pers." },
-    { label: "Cours trio", detail: "3h · groupe constitue uniquement", price: "100 € / pers." },
-    { label: "Initiation wing", detail: "1h30 · paddle avec une aile de wing", price: "90 € / pers." },
-    { label: "Tracte / Simulateur", detail: "Foil tracte derriere bateau", price: "Sur demande" },
-  ],
-  Kitefoil: [
-    { label: "Cours solo", detail: "2h · encadrement exclusif", price: "150 €" },
-    { label: "Cours duo", detail: "2h · 2 eleves", price: "135 € / pers." },
-    { label: "Tracte / Simulateur", detail: "Simulateur mast fixe ou tracte bateau", price: "Sur demande" },
-  ],
-};
+// Lu dans tarifs.ts : le formulaire propose exactement ce que la grille affiche.
+// Les options kitesurf (depart de plage, coaching) s'ajoutent a la liste
+// kitesurf, sans doublon pour la navigation encadree deja dans la grille.
+const prestations: Record<string, { label: string; detail: string; price: string }[]> = Object.fromEntries(
+  disciplines.map((d) => [
+    d,
+    d === "Kitesurf"
+      ? [...tarifs[d], ...options.filter((o) => !tarifs[d].some((t) => t.label === o.label)).map((o) => ({ ...o, price: o.price ?? "Sur demande" }))]
+      : tarifs[d],
+  ]),
+);
 
 const inputClass = "w-full border border-gray-200 bg-[#f5f0e8] px-4 py-3 text-gray-900 focus:outline-none focus:border-[#FF0080] transition-colors";
 const labelClass = "block text-xs uppercase tracking-widest text-gray-500 mb-2";

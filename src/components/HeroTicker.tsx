@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const items = [
-  "Kitesurf", "Wingfoil", "Kitefoil", "Windsurf", "Surf", "SUP",
+  "Kitesurf", "Wingfoil", "Kitefoil", "Location de matos", "Windsurf", "Surf", "SUP",
   "Boardshorts", "Lycras", "Combinaisons", "Casquettes", "Lunettes",
   "Suncreams", "Boardbags", "Harnais", "Ailes & Boards", "Foils",
 ];

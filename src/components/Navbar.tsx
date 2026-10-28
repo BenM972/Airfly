@@ -12,6 +12,7 @@ const links = [
   { label: "A propos", href: "/#apropos" },
   { label: "Shop", href: "/shop" },
   { label: "Ecole", href: "/ecole" },
+  { label: "Location", href: "/ecole#location" },
   { label: "Hebergement", href: "/#hebergement" },
   { label: "Meteo", href: "/#meteo" },
 ];

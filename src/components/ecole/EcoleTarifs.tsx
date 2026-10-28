@@ -7,7 +7,7 @@ import Link from "next/link";
 import { disciplines, tarifs, kiteLoyaltyRates, options, type Discipline } from "@/data/tarifs";
 
 /**
- * Les trois grilles tarifaires sont toutes montees dans le DOM, les inactives
+ * Les grilles tarifaires sont toutes montees dans le DOM, les inactives
  * masquees par l'attribut `hidden`.
  *
  * Auparavant un `AnimatePresence mode="wait"` ne montait que l'onglet actif.
@@ -29,14 +29,14 @@ export default function EcoleTarifs() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="bg-gray-950 py-24 px-6 md:px-16" ref={ref}>
+    <section id="tarifs" className="bg-gray-950 py-24 px-6 md:px-16 scroll-mt-20" ref={ref}>
       <div className="max-w-4xl mx-auto">
 
         <SectionTitle title="Tarifs" className="mb-12 [&_h2]:text-white [&_span]:text-white" />
 
         {/* Onglets */}
         <motion.div
-          className="flex justify-center gap-2 mb-10 flex-wrap"
+          className="grid grid-cols-2 sm:flex sm:justify-center gap-2 mb-10"
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
@@ -57,7 +57,7 @@ export default function EcoleTarifs() {
           ))}
         </motion.div>
 
-        {/* Grille tarifaire — les trois disciplines sont dans le DOM */}
+        {/* Grille tarifaire — toutes les disciplines sont dans le DOM */}
         {disciplines.map((discipline) => (
           <div
             key={discipline}
@@ -126,10 +126,10 @@ export default function EcoleTarifs() {
               className="uppercase tracking-widest text-xs text-[#FF0080]"
               style={{ fontFamily: "Mirloanne, serif" }}
             >
-              Tarifs fidelite — a partir du 4eme cours
+              Tarif fidelite — apres 4 seances pleines
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-3">
+          <div className="grid gap-3">
             {kiteLoyaltyRates.map((r) => (
               <div key={r.label} className="flex flex-col gap-1">
                 <p
@@ -201,17 +201,24 @@ export default function EcoleTarifs() {
           className="text-gray-600 text-xs text-center mb-10"
           style={{ fontFamily: "var(--font-cormorant)" }}
         >
-          * Licence FFVL ou FFV requise (assurance RC incluse). Une assurance personnelle couvrant la pratique du kitesurf est également acceptée. Renseignez-vous lors de votre réservation.
+          * Ces tarifs n’incluent pas le prix de la licence. Une assurance en responsabilité civile couvrant la pratique est obligatoire : vérifiez auprès de votre assureur, ou souscrivez une licence FFVL sur intranet.ffvl.fr avec le code école 21908.
         </p>
 
         {/* CTA */}
-        <div className="flex justify-center">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="#reservation"
             className="border border-white text-white uppercase tracking-widest text-sm px-10 py-4 hover:bg-white hover:text-black transition-colors duration-300"
             style={{ fontFamily: "Mirloanne, serif" }}
           >
             Reserver un cours
+          </Link>
+          <Link
+            href="#location"
+            className="text-white/70 hover:text-white uppercase tracking-widest text-sm px-6 py-4 underline underline-offset-8 decoration-[#FF0080]"
+            style={{ fontFamily: "Mirloanne, serif" }}
+          >
+            Deja autonome ? Louer du materiel
           </Link>
         </div>
 
