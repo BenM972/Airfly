@@ -55,7 +55,6 @@ export const kiteLoyaltyRates = [
 ];
 
 export const options: { label: string; detail: string; price?: string; note?: string }[] = [
-  { label: "Navigation encadree", detail: "3h · kiteur sachant remonter au vent", price: "85 €" },
   { label: "Depart de plage", detail: "Transition vers l'autonomie · sur rendez-vous", price: "85 €" },
   { label: "Coaching perfectionnement", detail: "2h · travail des tricks, niveau valide par l'ecole", price: "100 €" },
 ];

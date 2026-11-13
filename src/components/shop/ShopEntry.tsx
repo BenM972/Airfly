@@ -42,6 +42,10 @@ export default function ShopEntry({ onSelect }: Props) {
             src={panel.image}
             alt={panel.label}
             fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            // Les deux panneaux remplissent le premier ecran : jamais en lazy.
+            loading="eager"
+            fetchPriority={i === 0 ? "high" : "auto"}
             className="object-cover transition-transform duration-700 scale-100 group-hover:scale-105"
           />
 

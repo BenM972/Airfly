@@ -1,7 +1,7 @@
 import EcoleHero from "@/components/ecole/EcoleHero";
 import EcoleIntro from "@/components/ecole/EcoleIntro";
 import EcoleTarifs from "@/components/ecole/EcoleTarifs";
-import EcoleLocation from "@/components/ecole/EcoleLocation";
+import EcoleLocationApercu from "@/components/ecole/EcoleLocationApercu";
 import EcoleAvis from "@/components/ecole/EcoleAvis";
 import EcoleFaq from "@/components/ecole/EcoleFaq";
 import EcoleVideo from "@/components/ecole/EcoleVideo";
@@ -51,7 +51,7 @@ export default function EcolePage() {
       <EcoleIntro />
       <EcoleVideo />
       <EcoleTarifs />
-      <EcoleLocation />
+      <EcoleLocationApercu />
       <EcoleAvis />
       <EcoleFaq />
       <EcoleReservation />

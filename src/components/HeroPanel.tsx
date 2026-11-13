@@ -55,8 +55,12 @@ export default function HeroPanel({
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover"
-          priority={priority}
-          loading={priority ? undefined : "lazy"}
+          // Les trois panneaux sont dans le premier ecran : aucun ne doit etre
+          // differe. Le LCP mesure le 12/11/2026 etait le troisieme panneau,
+          // charge en lazy (3,8 a 7,4 s sur mobile bride). Seul le premier
+          // passe en haute priorite, pour ne pas les mettre en concurrence.
+          loading="eager"
+          fetchPriority={priority ? "high" : "auto"}
         />
       </motion.div>
 

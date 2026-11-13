@@ -7,9 +7,17 @@ const navLinks = [
   { label: "A propos", href: "/#apropos" },
   { label: "Shop", href: "/shop" },
   { label: "Ecole", href: "/ecole" },
-  { label: "Location", href: "/ecole#location" },
+  { label: "Location", href: "/location-kitesurf-wingfoil-martinique" },
   { label: "Hebergement", href: "/#hebergement" },
   { label: "Meteo", href: "/#meteo" },
+];
+
+// Pages discipline et spot, liees depuis chaque page du site (audit 12/11/2026).
+const coursLinks = [
+  { label: "Cours de kitesurf", href: "/kitesurf-martinique" },
+  { label: "Cours de wingfoil", href: "/wingfoil-martinique" },
+  { label: "Cours de kitefoil", href: "/kitefoil-martinique" },
+  { label: "Le spot de Pointe Faula", href: "/spot-pointe-faula" },
 ];
 
 const hours = [
@@ -60,6 +68,15 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
+            <ul className="mt-5 space-y-1">
+              {coursLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="block py-1.5 text-gray-400 hover:text-white transition-colors duration-200 text-base" style={{ fontFamily: "var(--font-cormorant)" }}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Horaires */}
@@ -184,6 +201,15 @@ export default function Footer() {
                   Reserver un cours
                 </Link>
               </li>
+            </ul>
+            <ul className="mt-6 space-y-2">
+              {coursLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-gray-400 hover:text-white transition-colors duration-200 text-base" style={{ fontFamily: "var(--font-cormorant)" }}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

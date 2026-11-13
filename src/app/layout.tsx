@@ -33,7 +33,9 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: "Airfly",
-  alternates: { canonical: "/" },
+  // Pas de canonical ici : pose au niveau du gabarit, il etait herite par
+  // toute page qui n'en declarait pas — dont la 404, qui designait ainsi
+  // l'accueil comme sa version de reference. Chaque page declare la sienne.
   icons: { icon: "/logo-airfly.webp" },
   // Jeton de validation Search Console, pose seulement s'il est fourni.
   // Utile pour une propriete de type "prefixe d'URL" ; une propriete "Domaine",

@@ -23,6 +23,13 @@ import { disciplines, tarifs, kiteLoyaltyRates, options, type Discipline } from 
  * tiers du catalogue rendus visibles.
  */
 
+/** Page dediee de chaque discipline (le tracte n'en a pas). */
+const pageDiscipline: Partial<Record<Discipline, string>> = {
+  Kitesurf: "/kitesurf-martinique",
+  Wingfoil: "/wingfoil-martinique",
+  Kitefoil: "/kitefoil-martinique",
+};
+
 export default function EcoleTarifs() {
   const [activeTab, setActiveTab] = useState<Discipline>("Kitesurf");
   const ref = useRef(null);
@@ -112,6 +119,15 @@ export default function EcoleTarifs() {
                 )}
               </div>
             ))}
+            {pageDiscipline[discipline] && (
+              <Link
+                href={pageDiscipline[discipline]}
+                className="justify-self-start text-white/70 hover:text-white text-base underline underline-offset-4 decoration-[#FF0080] py-2"
+                style={{ fontFamily: "var(--font-cormorant)" }}
+              >
+                Tout savoir sur les cours de {discipline.toLowerCase()} →
+              </Link>
+            )}
           </div>
         ))}
 
@@ -163,7 +179,7 @@ export default function EcoleTarifs() {
           >
             Options & perfectionnement
           </p>
-          <div className="grid md:grid-cols-3 gap-4 mb-10">
+          <div className="grid md:grid-cols-2 gap-4 mb-10">
             {options.map((o) => (
               <div key={o.label} className="bg-gray-900 px-5 py-4 border border-gray-800">
                 <p
@@ -214,7 +230,7 @@ export default function EcoleTarifs() {
             Reserver un cours
           </Link>
           <Link
-            href="#location"
+            href="/location-kitesurf-wingfoil-martinique"
             className="text-white/70 hover:text-white uppercase tracking-widest text-sm px-6 py-4 underline underline-offset-8 decoration-[#FF0080]"
             style={{ fontFamily: "Mirloanne, serif" }}
           >

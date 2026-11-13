@@ -158,7 +158,7 @@ export function ecoleAnnulee(d: DemandeEcole): string {
           ? "Le materiel demande n'est pas disponible sur cette periode. N'hesitez pas a nous rappeler : une autre taille ou d'autres dates conviennent souvent."
           : "Cela tient le plus souvent a la disponibilite des moniteurs sur la periode demandee. N'hesitez pas a nous rappeler pour trouver un autre creneau, souvent une autre semaine suffit."
       ) +
-      bouton("Faire une nouvelle demande", `${SITE}/ecole#${estLocation(d) ? "location" : "reservation"}`) +
+      bouton("Faire une nouvelle demande", estLocation(d) ? `${SITE}/location-kitesurf-wingfoil-martinique` : `${SITE}/ecole#reservation`) +
       mentionDiscrete("Rien ne vous a ete facture : aucune demande faite sur le site n'entraine de paiement."),
   });
 }

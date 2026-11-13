@@ -20,7 +20,7 @@ export default function EcoleHero() {
         alt="Ecole de glisse Airfly"
         fill
         className="object-cover"
-        priority
+        preload
       />
       <div className="absolute inset-0 bg-black/50" />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
@@ -34,13 +34,16 @@ export default function EcoleHero() {
           Pointe Faula — Vauclin, Martinique
         </motion.p>
         <motion.h1
-          className="text-4xl md:text-7xl font-light text-white uppercase mb-6"
+          className="text-4xl md:text-6xl font-light text-white uppercase mb-6 max-w-4xl"
           style={{ fontFamily: "Mirloanne, serif" }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          Ecole de glisse
+          {/* Le titre principal portait "Ecole de glisse", sans "kitesurf" ni
+              "Martinique" : la page la plus fournie du site ne nommait pas son
+              sujet (audit du 12/11/2026). Pas d'accents : Mirloanne n'en a pas. */}
+          Ecole de kitesurf en Martinique
         </motion.h1>
         <motion.p
           className="text-white/80 text-lg md:text-xl max-w-xl"
@@ -65,7 +68,7 @@ export default function EcoleHero() {
             Reserver un cours
           </Link>
           <Link
-            href="#location"
+            href="/location-kitesurf-wingfoil-martinique"
             className="border border-white text-white text-center uppercase tracking-widest text-sm px-8 py-3.5 hover:bg-white hover:text-black transition-colors duration-300"
             style={{ fontFamily: "Mirloanne, serif" }}
           >

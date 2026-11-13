@@ -132,7 +132,10 @@ export function productSchema(product: WCProduct, variations: WCVariation[]) {
     name: toPlainText(product.name, 120),
     description,
     url: `${SITE_URL}/shop/${product.slug}`,
-    image: product.images?.map((i) => i.src).slice(0, 6) ?? [],
+    // Une liste vide est une erreur pour les resultats enrichis Product : les
+    // ailes d'occasion "Photo sur demande" n'ont aucune image (10 fiches au
+    // 12/11/2026). Mieux vaut omettre le champ que le declarer vide.
+    ...(product.images?.length ? { image: product.images.map((i) => i.src).slice(0, 6) } : {}),
     category: product.categories?.[product.categories.length - 1]?.name,
     // La marque vient du champ `brands` de WooCommerce, present dans la reponse
     // de l'API et deja serialise dans la page. L'audit d'aout concluait qu'elle
@@ -273,5 +276,100 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
       name: item.name,
       item: `${SITE_URL}${item.url}`,
     })),
+  };
+}
+
+/**
+ * Service d'une page discipline (/kitesurf-martinique...), avec les offres de
+ * sa grille. Meme source que l'affichage : tarifs.ts.
+ */
+export function disciplineServiceSchema(page: {
+  slug: string;
+  service: string;
+  description: string;
+  offres: { name: string; detail: string; price: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: page.service,
+    name: `${page.service} — Airfly`,
+    description: page.description,
+    url: `${SITE_URL}/${page.slug}`,
+    provider: { "@id": BUSINESS_ID },
+    areaServed: { "@type": "Place", name: "Martinique" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: page.service,
+      itemListElement: page.offres
+        .map((o) => ({ ...o, montant: Number.parseInt(o.price, 10) }))
+        // "Sur demande" n'a pas de prix : une offre sans prix est inutilisable.
+        .filter((o) => Number.isFinite(o.montant) && o.montant > 0)
+        .map((o) => ({
+          "@type": "Offer",
+          price: String(o.montant),
+          priceCurrency: "EUR",
+          itemOffered: {
+            "@type": "Service",
+            name: o.name,
+            description: o.price.includes("pers.") ? `${o.detail} · prix par personne` : o.detail,
+          },
+        })),
+    },
+  };
+}
+
+/** Questions propres a une page, balisees seulement si elles y sont lisibles. */
+export function faqPageSchema(url: string, questions: { question: string; reponse: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}${url}#questions`,
+    isPartOf: { "@id": BUSINESS_ID },
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.reponse },
+    })),
+  };
+}
+
+/**
+ * Location de materiel : une offre par materiel et par duree, lues dans
+ * location.ts. Les tarifs etaient affiches sans etre balises (audit 12/11/2026).
+ */
+export function locationServiceSchema(
+  url: string,
+  grille: { famille: string; lignes: { materiel: string; demiJournee: string; journee: string; semaine: string }[] }[],
+) {
+  const durees = [
+    ["demiJournee", "demi-journée"],
+    ["journee", "journée"],
+    ["semaine", "7 journées"],
+  ] as const;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Location de matériel de kitesurf, wingfoil et surf",
+    name: "Location de matériel — Airfly",
+    description:
+      "Location d'ailes de kite, planches, foils, wings, planches de surf et accessoires sur le spot de Pointe Faula, Le Vauclin, pour les pratiquants autonomes.",
+    url: `${SITE_URL}${url}`,
+    provider: { "@id": BUSINESS_ID },
+    areaServed: { "@type": "Place", name: "Martinique" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Tarifs de location",
+      itemListElement: grille.flatMap((f) =>
+        f.lignes.flatMap((l) =>
+          durees.map(([cle, libelle]) => ({
+            "@type": "Offer",
+            price: String(Number.parseInt(l[cle], 10)),
+            priceCurrency: "EUR",
+            itemOffered: { "@type": "Service", name: `Location ${l.materiel.toLowerCase()} — ${libelle}` },
+          })),
+        ),
+      ),
+    },
   };
 }

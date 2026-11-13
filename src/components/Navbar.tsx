@@ -12,7 +12,7 @@ const links = [
   { label: "A propos", href: "/#apropos" },
   { label: "Shop", href: "/shop" },
   { label: "Ecole", href: "/ecole" },
-  { label: "Location", href: "/ecole#location" },
+  { label: "Location", href: "/location-kitesurf-wingfoil-martinique" },
   { label: "Hebergement", href: "/#hebergement" },
   { label: "Meteo", href: "/#meteo" },
 ];
@@ -151,7 +151,7 @@ export default function Navbar() {
           {/* Panier mobile */}
           <button
             onClick={() => setDrawerOpen(true)}
-            className="lg:hidden relative flex items-center justify-center w-8 h-8 text-white/70"
+            className="lg:hidden relative flex items-center justify-center w-11 h-11 -my-1.5 text-white/70"
             aria-label="Panier"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -166,7 +166,7 @@ export default function Navbar() {
 
           {/* Hamburger mobile */}
           <button
-            className="lg:hidden flex flex-col justify-center items-center gap-1.5 w-8 h-8 z-[70]"
+            className="lg:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 -my-1.5 -mr-1.5 z-[70]"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
           >

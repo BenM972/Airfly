@@ -265,7 +265,7 @@ export default function ShopCatalogue({ initialCategory, products, categories }:
                 l'essayer avant de l'acheter est un argument de vente. */}
             {(activeCategory === "materiel" || activeCategory === "occasion") && (
               <Link
-                href="/ecole#location"
+                href="/location-kitesurf-wingfoil-martinique"
                 className="group mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#FF0080]/30 bg-[#FF0080]/5 px-5 py-4 hover:border-[#FF0080] transition-colors duration-300"
               >
                 <span className="text-gray-800 text-base" style={{ fontFamily: "var(--font-cormorant)" }}>
