@@ -108,8 +108,8 @@ function MobilePanelItem({
         fill
         sizes="100vw"
         className="object-cover"
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
+        loading="eager"
+        fetchPriority={priority ? "high" : "auto"}
       />
       <div className="absolute inset-0 bg-black/40" />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">

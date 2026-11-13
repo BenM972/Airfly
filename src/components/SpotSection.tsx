@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 import CarteMartinique from "./CarteMartinique";
 import SectionTitle from "./SectionTitle";
 import { ITINERAIRE, LAT, LON } from "@/data/lieu";
@@ -76,6 +77,14 @@ export default function SpotSection() {
               </svg>
               Emmenes-moi au spot
             </motion.button>
+
+            <Link
+              href="/spot-pointe-faula"
+              className="inline-block mt-5 text-gray-600 hover:text-gray-900 text-base underline underline-offset-4 decoration-[#FF0080] py-2"
+              style={{ fontFamily: "var(--font-cormorant)" }}
+            >
+              Tout savoir sur le spot de Pointe Faula →
+            </Link>
 
           </div>
 

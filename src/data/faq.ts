@@ -72,7 +72,7 @@ export const questionsFrequentes: QuestionFrequente[] = [
   {
     question: "Faut-il une licence ou une assurance pour prendre un cours ?",
     reponse:
-      "Une licence FFVL ou FFV est requise pour suivre un cours chez Airfly ; elle inclut l'assurance en responsabilité civile. Une assurance personnelle couvrant la pratique du kitesurf est également acceptée à la place de la licence. Les moniteurs de l'école sont diplômés FFVL et FFV.",
+      "Une assurance en responsabilité civile couvrant la pratique est obligatoire pour suivre un cours chez Airfly. Elle peut venir de votre propre assureur, ou d'une licence FFVL souscrite en ligne sur intranet.ffvl.fr avec le code école 21908. Les tarifs des cours n'incluent pas le prix de la licence.",
   },
   {
     question: "Faut-il une combinaison pour naviguer en Martinique ?",

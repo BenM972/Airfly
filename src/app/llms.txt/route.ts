@@ -1,5 +1,5 @@
 import { getFermeture } from "@/data/fermeture";
-import { disciplines, tarifs, options } from "@/data/tarifs";
+import { disciplines, tarifs, options, kiteLoyaltyRates } from "@/data/tarifs";
 import { location, NIVEAU_REQUIS } from "@/data/location";
 import { questionsFrequentes } from "@/data/faq";
 
@@ -61,7 +61,12 @@ ${fermetureBloc}
 ## Pages
 
 - [Accueil](${SITE_URL}/) : presentation de l'ecole, du spot et de la boutique.
-- [Ecole de glisse](${SITE_URL}/ecole) : cours de kitesurf, wingfoil et kitefoil, tarifs, location de materiel, reservation.
+- [Ecole de glisse](${SITE_URL}/ecole) : cours de kitesurf, wingfoil et kitefoil, tarifs, reservation.
+- [Cours de kitesurf](${SITE_URL}/kitesurf-martinique) : deroule des cours, spot, tarifs kitesurf.
+- [Cours de wingfoil](${SITE_URL}/wingfoil-martinique) : initiation sur paddle, cours a 2 eleves, tarifs wingfoil.
+- [Cours de kitefoil](${SITE_URL}/kitefoil-martinique) : cours solo et duo, foil tracte.
+- [Location de materiel](${SITE_URL}/location-kitesurf-wingfoil-martinique) : grille de location, packs, conditions, demande en ligne.
+- [Le spot de Pointe Faula](${SITE_URL}/spot-pointe-faula) : eau, fond, vent, saison, securite.
 - [Surf shop](${SITE_URL}/shop) : materiel de kitesurf et de wingfoil, textile de glisse, soins solaires.
 
 ## Horaires
@@ -73,6 +78,10 @@ ${fermetureBloc}
 ## Tarifs des cours
 
 ${grille()}
+
+### Tarif fidelite (kitesurf)
+
+${kiteLoyaltyRates.map((r) => `- ${r.label} — ${r.after} au lieu de ${r.before}, apres 4 seances pleines`).join("\n")}
 
 ### Options et perfectionnement
 

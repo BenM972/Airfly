@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const pistes = [
   { href: "/ecole", titre: "École de glisse", texte: "Cours de kitesurf, wingfoil et kitefoil, tarifs et réservation." },
   { href: "/shop", titre: "Surf shop", texte: "Matériel, textile et soins solaires, à retirer en boutique." },
-  { href: "/#spot", titre: "Le spot", texte: "Pointe Faula, Le Vauclin : conditions, vent et saison." },
+  { href: "/spot-pointe-faula", titre: "Le spot", texte: "Pointe Faula, Le Vauclin : conditions, vent et saison." },
   { href: "/#hebergement", titre: "Hébergement", texte: "Nos partenaires à deux pas du lagon." },
 ];
 

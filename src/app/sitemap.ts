@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { pagesGlisse } from "@/data/pages-glisse";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://airfly972.com";
 
@@ -75,6 +76,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE_URL },
     { url: `${BASE_URL}/shop`, lastModified: dernierProduit },
     { url: `${BASE_URL}/ecole` },
+    { url: `${BASE_URL}/location-kitesurf-wingfoil-martinique` },
+    ...pagesGlisse.map((p) => ({ url: `${BASE_URL}/${p.slug}` })),
   ];
 
   return [...staticPages, ...productPages];

@@ -38,7 +38,7 @@ export default function AboutSection() {
               profondes, protégés par un récif coralien, portés par des alizés constants — les
               conditions idéales pour progresser sereinement, quel que soit votre niveau. Et le jour
               où vous naviguez en autonomie, on vous{" "}
-              <Link href="/ecole#location" className="text-[#FF0080] underline underline-offset-4">
+              <Link href="/location-kitesurf-wingfoil-martinique" className="text-[#FF0080] underline underline-offset-4">
                 loue le matériel sur place
               </Link>{" "}
               : aile, planche, foil, wing ou planche de surf, à la demi-journée comme à la semaine.

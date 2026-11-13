@@ -30,7 +30,7 @@ const carte = [
   ["/contact", "/ecole#reservation"],                 // pas de page contact ; le formulaire est la
   ["/cookies", "/politique-de-confidentialite"],
   ["/mto", "/#meteo"],
-  ["/pointe-faula", "/#spot"],
+  ["/pointe-faula", "/spot-pointe-faula"],
   ["/hebergement", "/#hebergement"],
   ["/shop-magasin-kitesurf-martinique", "/shop"],
 
@@ -39,7 +39,7 @@ const carte = [
   // annuaire nautique ou un blog de voyage, dont le lien survit des annees.
   ["/ecole-de-kitesurf-martinique", "/ecole"],
   ["/tarifs-ecole-kitesurf-martinique", "/ecole"],
-  ["/foil-kitesurf-martinique", "/ecole"],
+  ["/foil-kitesurf-martinique", "/kitefoil-martinique"],
   ["/meteo-kitesurf-martinique", "/#meteo"],
   ["/contact-ecole-de-kitesurf-martinique", "/ecole#reservation"],
   ["/e-shop", "/shop"],
@@ -61,7 +61,7 @@ const carte = [
   ["/en-welcome-kitesurf-school-martinique", "/"],
   ["/en-school-kitesurf-martinique", "/ecole"],
   ["/en-prices-school-kitesurf-martinique", "/ecole"],
-  ["/en-foil-kitesurf-martinique", "/ecole"],
+  ["/en-foil-kitesurf-martinique", "/kitefoil-martinique"],
   ["/en-shop-school-kitesurf-martinique", "/shop"],
   ["/en-contact-school-kitesurf-martinique", "/ecole#reservation"],
   ["/en-weather-forecast-wind-report-kitesurf-martinique", "/#meteo"],
@@ -79,9 +79,12 @@ const carte = [
   ["/shop/occase.aspx", "/shop"],
   ["/lifestyle.html", "/shop"],
   ["/tarifs.html", "/ecole"],
-  ["/kite.html", "/ecole"],
-  ["/spot.html", "/#spot"],
-  ["/vauclin_kite.html", "/#spot"],
+  ["/kite.html", "/kitesurf-martinique"],
+  // Petites annonces de materiel d'occasion de l'ancien site, encore liees par
+  // le forum airfly972.forumpro.fr (audit du 12/11/2026).
+  ["/annonces.html", "/shop?cat=occasion"],
+  ["/spot.html", "/spot-pointe-faula"],
+  ["/vauclin_kite.html", "/spot-pointe-faula"],
   ["/shop/meteo.aspx", "/#meteo"],
   ["/mentions.html", "/mentions-legales"],
   ["/contact.html", "/ecole#reservation"],
@@ -97,16 +100,11 @@ const carte = [
  * des annees, et « location kitesurf Martinique » reste une requete ou ces URLs
  * ont pu accumuler des liens.
  *
- * Le site actuel ne dit nulle part s'il en propose encore — ni dans un sens ni
- * dans l'autre, verifie page par page. La cible ci-dessous est donc un choix
- * PAR DEFAUT, a confirmer :
- *
- *   - si la location existe toujours, ces cinq URLs meritent une vraie page,
- *     et elles y pointeront ;
- *   - si elle a cesse, /shop est le plus proche : le visiteur cherche du
- *     materiel, la boutique en vend.
+ * La location existe toujours : depuis le 13/11/2026, elle a sa propre page,
+ * et ces cinq URLs y pointent (elles visaient /shop par defaut avant que la
+ * grille de location soit connue).
  */
-const CIBLE_LOCATION = "/shop";
+const CIBLE_LOCATION = "/location-kitesurf-wingfoil-martinique";
 
 const location = [
   ["/location-kitesurf-martinique", CIBLE_LOCATION],

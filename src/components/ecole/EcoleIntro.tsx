@@ -46,7 +46,7 @@ export default function EcoleIntro() {
             style={{ fontFamily: "var(--font-cormorant)" }}
           >
             Déjà autonome ? Venez sans rien : on vous{" "}
-            <Link href="#location" className="text-[#FF0080] underline underline-offset-4">
+            <Link href="/location-kitesurf-wingfoil-martinique" className="text-[#FF0080] underline underline-offset-4">
               loue aile, planche, foil ou wing
             </Link>{" "}
             directement sur le spot, à la demi-journée, à la journée ou à la semaine.
