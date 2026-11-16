@@ -4,7 +4,16 @@
    decalee d'exactement cette valeur : une hauteur declaree evite de la
    mesurer au jugé et de voir les deux se chevaucher. */
 /* Hauteur de la barre de navigation, utilisee pour decaler les ancres. */
-:root { --h-annonce: 36px; --h-navbar: 56px; }
+:root { --h-annonce: 36px; --h-navbar: 56px; --h-barre-achat: 0px; }
+
+/* Barre d'achat collante des fiches produit, sur mobile seulement. Tant
+   qu'elle est affichee, l'assistant flottant remonte de sa hauteur : sinon son
+   bouton se pose sur le bouton d'achat. */
+@media (max-width: 767px) {
+  html.barre-achat-visible { --h-barre-achat: 4.5rem; }
+  /* Place reservee en bas de page, pour que la barre ne cache pas le pied de page. */
+  html.barre-achat-visible body { padding-bottom: var(--h-barre-achat); }
+}
 
 /* Ancres de navigation.
    Le bandeau et la barre sont tous deux `fixed` : sans ce decalage, cliquer

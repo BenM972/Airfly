@@ -4,6 +4,8 @@ import ShopClient from "@/components/shop/ShopClient";
 import JsonLd from "@/components/JsonLd";
 import { shopCollectionSchema } from "@/lib/schema";
 import { lireUnivers, type Univers } from "@/lib/shop-categories";
+import { rubriquesShop, trouverRubrique } from "@/data/rubriques-shop";
+import Link from "next/link";
 
 const CAT_LABELS: Record<Univers, { title: string; description: string }> = {
   textile: {
@@ -47,8 +49,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: copy.title,
     description: copy.description,
-    // Les variantes ?cat= pointent toutes vers /shop : une seule page a indexer.
-    alternates: { canonical: "/shop" },
+    // ?cat=occasion, materiel et textile designent leur page rubrique, seule a
+    // indexer pour ces requetes ; les autres variantes pointent vers /shop.
+    alternates: { canonical: category && trouverRubrique(category) ? `/shop/${category}` : "/shop" },
     // `images` est indispensable : Next fusionne `openGraph` a plat, donc
     // definir l'objet ici effacait l'image heritee du layout.
     openGraph: {
@@ -77,6 +80,23 @@ export default async function ShopPage({ searchParams }: Props) {
       products={toCatalogueProduct(products)}
         categories={categories}
       />
+      {/* Les onglets du catalogue sont des boutons : sans ces liens, Google
+          n'atteindrait les pages rubrique que par le sitemap. */}
+      <nav aria-label="Rayons du shop" className="bg-white px-6 md:px-16 pb-16">
+        <ul className="max-w-7xl mx-auto flex flex-wrap gap-x-8 gap-y-2 border-t border-gray-100 pt-8">
+          {rubriquesShop.map((r) => (
+            <li key={r.univers}>
+              <Link
+                href={`/shop/${r.univers}`}
+                className="inline-block py-2 text-gray-500 hover:text-[#FF0080] transition-colors duration-200 text-base"
+                style={{ fontFamily: "var(--font-cormorant)" }}
+              >
+                {r.titre} →
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
   );
 }

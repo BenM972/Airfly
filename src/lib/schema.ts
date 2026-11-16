@@ -244,14 +244,22 @@ export function videoSchema() {
 }
 
 /** Page catalogue : liste ordonnee des fiches, pour aider a la decouverte. */
-export function shopCollectionSchema(products: { name: string; slug: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
+/** Page catalogue, ou page rubrique (/shop/occasion...) quand `page` est fourni. */
+export function shopCollectionSchema(
+  products: { name: string; slug: string }[],
+  page: { name: string; description: string; url: string } = {
     name: "Surf shop Airfly",
     description:
       "Matériel de kitesurf et wingfoil, textile de glisse et soins solaires, à retirer en boutique à Pointe Faula, Le Vauclin (Martinique).",
-    url: `${SITE_URL}/shop`,
+    url: "/shop",
+  },
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: page.name,
+    description: page.description,
+    url: `${SITE_URL}${page.url}`,
     isPartOf: { "@id": BUSINESS_ID },
     mainEntity: {
       "@type": "ItemList",

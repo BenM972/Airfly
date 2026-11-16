@@ -33,9 +33,15 @@ type Props = {
   /** Charges cote serveur : la grille est ainsi presente dans le HTML initial. */
   products: WCProduct[];
   categories: WCCategory[];
+  /**
+   * Defile jusqu'au catalogue a l'arrivee. Vrai sur /shop?cat=, ou l'onglet
+   * choisi est sous l'entree en deux panneaux ; faux sur une page rubrique,
+   * dont le texte d'introduction doit rester visible.
+   */
+  defiler?: boolean;
 };
 
-export default function ShopCatalogue({ initialCategory, products, categories }: Props) {
+export default function ShopCatalogue({ initialCategory, products, categories, defiler = true }: Props) {
   const [activeCategory, setActiveCategory] = useState<Category>(initialCategory ?? "textile");
   const [activeSub, setActiveSub] = useState<string | null>(null);
   const [activeGenre, setActiveGenre] = useState<Genre>(null);
@@ -46,9 +52,9 @@ export default function ShopCatalogue({ initialCategory, products, categories }:
     if (initialCategory) {
       setActiveCategory(initialCategory);
       setActiveSub(null);
-      ref.current?.scrollIntoView({ behavior: "smooth" });
+      if (defiler) ref.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [initialCategory]);
+  }, [initialCategory, defiler]);
 
   const slugs = CATEGORY_MAP[activeCategory];
 

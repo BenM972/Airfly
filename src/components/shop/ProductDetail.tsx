@@ -7,10 +7,21 @@ import Image from "next/image";
 import Link from "next/link";
 import type { WCProduct, WCVariation } from "@/lib/woocommerce";
 import VariantSelector from "@/components/shop/VariantSelector";
-import PhotoSurDemande from "@/components/shop/PhotoSurDemande";
+import PhotoSurDemande, { WHATSAPP } from "@/components/shop/PhotoSurDemande";
+import BarreAchatMobile from "@/components/shop/BarreAchatMobile";
 import { useCart } from "@/context/CartContext";
 import { stripAccents } from "@/lib/text";
 import { estOccasion, universDuProduit } from "@/lib/shop-categories";
+
+/** Le nom WooCommerce peut contenir des entites HTML (&#x27;...). */
+function toTexte(html: string): string {
+  return html
+    .replace(/&#x27;|&#0?39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    // "Aile ... 11m | North" -> "Aile ... 11m North", plus naturel dans un message
+    .replace(/\s*\|\s*/g, " ");
+}
 
 type Props = {
   product: WCProduct;
@@ -35,6 +46,8 @@ export default function ProductDetail({ product, variations }: Props) {
   const lbDragging = useRef(false);
   const lbLastPos = useRef({ x: 0, y: 0 });
   const isHovering = useRef(false);
+  // Bouton d'achat principal : la barre mobile n'apparait qu'une fois sorti de l'ecran.
+  const zoneAchatRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const { add } = useCart();
   const [addedFeedback, setAddedFeedback] = useState(false);
@@ -191,6 +204,20 @@ export default function ProductDetail({ product, variations }: Props) {
     : product?.on_sale ? product.regular_price : null;
 
   const isOnSale = activeVariation ? activeVariation.on_sale : product?.on_sale;
+
+  const outOfStock = (activeVariation ? activeVariation.stock_status : product.stock_status) === "outofstock";
+  const needsOption = product.type === "variable" && !activeVariation;
+  const libelleAchat = needsOption ? "Choisir une option" : outOfStock ? "Rupture de stock" : addedFeedback ? "Ajoute !" : "Ajouter au panier";
+
+  // Question sur WhatsApp, message deja ecrit : le client n'a qu'a l'envoyer.
+  // L'URL ne contient que le produit, jamais de donnee du visiteur.
+  const messageWhatsApp = [
+    `Bonjour, je suis intéressé(e) par : ${toTexte(product.name)}`,
+    varianteLabel ? ` (${varianteLabel})` : "",
+    displayPrice ? ` à ${displayPrice} €` : "",
+    `. Est-il disponible ? https://airfly972.com/shop/${product.slug}`,
+  ].join("");
+  const lienWhatsApp = `${WHATSAPP}?text=${encodeURIComponent(messageWhatsApp)}`;
 
   // Plus d'etat de chargement ni de cas "introuvable" : les donnees arrivent
   // deja resolues du serveur, et un slug inconnu renvoie un vrai 404 (notFound).
@@ -440,21 +467,25 @@ export default function ProductDetail({ product, variations }: Props) {
                 </div>
               )}
 
-              {(() => {
-                const stockStatus = activeVariation ? activeVariation.stock_status : product.stock_status;
-                const outOfStock = stockStatus === "outofstock";
-                const needsOption = product.type === "variable" && !activeVariation;
-                return (
-                  <button
-                    onClick={handleAddToCart}
-                    disabled={needsOption || outOfStock}
-                    className="w-full bg-gray-900 text-white uppercase tracking-widest text-sm py-4 hover:bg-[#FF0080] transition-colors duration-300 disabled:opacity-40"
-                    style={{ fontFamily: "Mirloanne, serif" }}
-                  >
-                    {needsOption ? "Choisir une option" : outOfStock ? "Rupture de stock" : addedFeedback ? "Ajoute !" : "Ajouter au panier"}
-                  </button>
-                );
-              })()}
+              <div ref={zoneAchatRef}>
+                <button
+                  onClick={handleAddToCart}
+                  disabled={needsOption || outOfStock}
+                  className="w-full bg-gray-900 text-white uppercase tracking-widest text-sm py-4 hover:bg-[#FF0080] transition-colors duration-300 disabled:opacity-40"
+                  style={{ fontFamily: "Mirloanne, serif" }}
+                >
+                  {libelleAchat}
+                </button>
+                <a
+                  href={lienWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 w-full flex items-center justify-center gap-2 border border-gray-900 text-gray-900 uppercase tracking-widest text-sm py-4 hover:bg-gray-900 hover:text-white transition-colors duration-300"
+                  style={{ fontFamily: "Mirloanne, serif" }}
+                >
+                  Une question ? WhatsApp
+                </a>
+              </div>
 
               {(() => {
                 const qty = activeVariation ? activeVariation.stock_quantity : product.stock_quantity ?? null;
@@ -607,6 +638,14 @@ export default function ProductDetail({ product, variations }: Props) {
           </motion.div>
         )}
       </AnimatePresence>
+      <BarreAchatMobile
+        cible={zoneAchatRef}
+        prix={displayPrice ? `${displayPrice} €` : null}
+        libelle={libelleAchat}
+        desactive={outOfStock}
+        onAchat={needsOption ? () => zoneAchatRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }) : handleAddToCart}
+        lienWhatsApp={lienWhatsApp}
+      />
     </main>
   );
 }
