@@ -82,7 +82,7 @@ const carte = [
   ["/kite.html", "/kitesurf-martinique"],
   // Petites annonces de materiel d'occasion de l'ancien site, encore liees par
   // le forum airfly972.forumpro.fr (audit du 12/11/2026).
-  ["/annonces.html", "/shop?cat=occasion"],
+  ["/annonces.html", "/shop/occasion"],
   ["/spot.html", "/spot-pointe-faula"],
   ["/vauclin_kite.html", "/spot-pointe-faula"],
   ["/shop/meteo.aspx", "/#meteo"],

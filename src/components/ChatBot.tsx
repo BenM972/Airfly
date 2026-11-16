@@ -70,7 +70,7 @@ export default function ChatBot() {
   return (
     <>
       {/* Floating button */}
-      <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3">
+      <div className="fixed bottom-[calc(1.5rem+var(--h-barre-achat))] right-6 z-[100] flex flex-col items-end gap-3 transition-[bottom] duration-300">
         {/* Bulle */}
         <AnimatePresence>
           {!open && (
@@ -127,7 +127,7 @@ export default function ChatBot() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed bottom-24 right-0 left-0 mx-3 md:left-auto md:right-6 md:mx-0 md:w-[350px] z-[99] bg-white shadow-2xl flex flex-col"
+            className="fixed bottom-[calc(6rem+var(--h-barre-achat))] right-0 left-0 mx-3 md:left-auto md:right-6 md:mx-0 md:w-[350px] z-[99] bg-white shadow-2xl flex flex-col"
             style={{ height: "480px" }}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

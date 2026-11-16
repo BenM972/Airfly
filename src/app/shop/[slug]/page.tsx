@@ -5,6 +5,9 @@ import ProductDetail from "@/components/shop/ProductDetail";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
 import ProduitsSimilaires, { choisirSimilaires } from "@/components/shop/ProduitsSimilaires";
+import { universDuProduit } from "@/lib/shop-categories";
+import { descriptionProduit } from "@/lib/description-produit";
+import { trouverRubrique } from "@/data/rubriques-shop";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,9 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const name = toPlainText(product.name, 90);
-  const description =
-    toPlainText(product.short_description || product.description, 155) ||
-    `${name} — disponible chez Airfly, surf shop à Pointe Faula, Le Vauclin (Martinique). Retrait en boutique sans prépaiement.`;
+  const description = descriptionProduit(product);
 
   return {
     title: name,
@@ -74,7 +75,16 @@ export default async function ProductPage({ params }: Props) {
   // dont la fragilite sous rafale est documentee plus haut.
   const similaires = choisirSimilaires(product, await getProducts());
 
+  // Le fil d'Ariane mene a la page rubrique quand elle existe (Occasion,
+  // Materiel, Textile), sinon a l'onglet du catalogue.
+  const univers = universDuProduit(product);
+  const rubrique = univers ? trouverRubrique(univers) : undefined;
   const category = product.categories?.[product.categories.length - 1];
+  const parent = rubrique
+    ? { name: rubrique.nom, url: `/shop/${rubrique.univers}` }
+    : category
+      ? { name: toPlainText(category.name, 60), url: `/shop?cat=${category.slug}` }
+      : null;
 
   return (
     <>
@@ -82,7 +92,7 @@ export default async function ProductPage({ params }: Props) {
       <JsonLd
         data={breadcrumbSchema([
           { name: "Shop", url: "/shop" },
-          ...(category ? [{ name: toPlainText(category.name, 60), url: `/shop?cat=${category.slug}` }] : []),
+          ...(parent ? [parent] : []),
           { name: toPlainText(product.name, 90), url: `/shop/${product.slug}` },
         ])}
       />
