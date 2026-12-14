@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
+import CoursAccueil from "@/components/CoursAccueil";
 import SpotSection from "@/components/SpotSection";
 import PartnersSection from "@/components/PartnersSection";
 import MeteoSection from "@/components/MeteoSection";
@@ -24,6 +25,7 @@ export default function Home() {
     <main>
       <JsonLd data={localBusinessSchema()} />
       <Hero />
+      <CoursAccueil />
       <AboutSection />
       <SpotSection />
       <PartnersSection />
