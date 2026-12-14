@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabase } from "@/lib/supabase";
+import { enregistrerDemande } from "@/lib/enregistrerDemande";
 import { guardFormSubmission } from "@/lib/formGuard";
 import { isHoneypotFilled } from "@/lib/honeypot";
 import { getResend, mailBcc, mailFrom, mailTo } from "@/lib/email";
@@ -32,26 +32,25 @@ export async function POST(req: NextRequest) {
     .map((i) => `${i.qty}× ${i.name}${i.variante ? ` — ${i.variante}` : ""}`)
     .join("\n");
 
-  try {
-    const { error: insertError } = await getSupabase().from("shop_reservations").insert({
-      prenom,
-      nom,
-      email,
-      telephone: telephone ?? null,
-      articles: articlesText,
-      date_retrait: date_retrait || null,
-      creneau: creneau || null,
-    });
-    if (insertError) throw insertError;
-  } catch (err) {
-    console.error("[shop-reservation] erreur enregistrement:", err);
-    return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
-  }
+  const enregistree = await enregistrerDemande("shop_reservations", {
+    id: crypto.randomUUID(),
+    prenom,
+    nom,
+    email,
+    telephone: telephone ?? null,
+    articles: articlesText,
+    date_retrait: date_retrait || null,
+    creneau: creneau || null,
+  });
 
   // Notifications. La reservation est enregistree : un echec d'envoi ne doit
   // plus la faire passer pour perdue, sinon le client resoumet et cree un
   // doublon. Chaque envoi est isole — une adresse client qui rebondit ne doit
   // pas priver la boutique de sa notification.
+  //
+  // Si la base n'a pas repondu, le courriel a la boutique devient la seule
+  // trace de la demande : il le signale, et son echec fait alors echouer la
+  // requete. Le SDK Resend renvoie ses refus dans `error`, il ne les leve pas.
   const recuLe = new Date().toLocaleString("fr-FR", { timeZone: "America/Martinique" });
   const pourModele = {
     prenom: String(prenom),
@@ -63,32 +62,39 @@ export async function POST(req: NextRequest) {
     creneau: creneau || null,
   };
 
+  let boutiquePrevenue = false;
   try {
     const copiesCachees = mailBcc();
-    await getResend().emails.send({
+    const { error } = await getResend().emails.send({
       from: mailFrom(),
       to: mailTo(),
       // Champ omis si aucune copie n'est configuree : Resend refuse un tableau vide.
       ...(copiesCachees.length ? { bcc: copiesCachees } : {}),
       replyTo: String(email),
-      subject: `Nouvelle reservation click & collect — ${prenom} ${nom}`,
-      html: boutiqueInterne(pourModele, recuLe),
+      subject: `${enregistree ? "" : "[A noter] "}Nouvelle reservation click & collect — ${prenom} ${nom}`,
+      html: boutiqueInterne(pourModele, recuLe, enregistree),
     });
+    if (error) throw error;
+    boutiquePrevenue = true;
   } catch (emailErr) {
     console.error("[shop-reservation] email interne:", emailErr);
   }
 
+  if (!enregistree && !boutiquePrevenue) {
+    return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
+  }
+
   try {
-    await getResend().emails.send({
+    const { error } = await getResend().emails.send({
       from: mailFrom(),
       to: String(email),
       subject: "Votre reservation click & collect — Airfly",
       html: boutiqueAccuse(pourModele),
     });
+    if (error) throw error;
   } catch (emailErr) {
     console.error("[shop-reservation] accuse client:", emailErr);
   }
-
 
   return NextResponse.json({ ok: true });
 }

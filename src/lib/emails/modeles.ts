@@ -57,13 +57,22 @@ export const estLocation = (d: { discipline?: unknown }) => d.discipline === DIS
 /** "location" ou "cours", pour les sujets et les phrases. */
 export const objetDemande = (d: { discipline?: unknown }) => (estLocation(d) ? "location" : "cours");
 
-/** Vers la boutique, a la reception d'une demande de cours. */
-export function ecoleInterne(d: DemandeEcole, recuLe: string): string {
+/** La base etait injoignable : le courriel est alors la seule trace de la demande. */
+const avertissementNonEnregistree = () =>
+  paragraphe("<strong>Attention :</strong> cette demande n'a pas pu etre enregistree dans le back office. Gardez ce courriel et repondez directement au client.");
+
+/**
+ * Vers la boutique, a la reception d'une demande de cours.
+ *
+ * `enregistree` a false : pas de bouton back office, la demande n'y figure pas.
+ */
+export function ecoleInterne(d: DemandeEcole, recuLe: string, enregistree = true): string {
   return enveloppe({
     titre: `Nouvelle demande de ${objetDemande(d)}`,
     preheader: `${d.prenom} ${d.nom} — ${d.discipline}, ${d.prestation}`,
     corps:
       paragraphe(`Recue le ${escapeHtml(recuLe)}.`) +
+      (enregistree ? "" : avertissementNonEnregistree()) +
       details(
         ligne("Prenom et nom", `${d.prenom} ${d.nom}`) +
           ligne("Courriel", d.email) +
@@ -75,7 +84,7 @@ export function ecoleInterne(d: DemandeEcole, recuLe: string): string {
           ligne("Creneau souhaite", d.creneau || "—") +
           ligne("Message", d.message || "—")
       ) +
-      bouton("Traiter dans le back office", `${SITE}/admin/demandes`) +
+      (enregistree ? bouton("Traiter dans le back office", `${SITE}/admin/demandes`) : "") +
       mentionDiscrete(
         `Repondre a ce message ecrit directement a ${escapeHtml(d.email)}. Reference ${escapeHtml(d.id)}.`
       ),
@@ -188,13 +197,19 @@ function articlesEnListe(articles: string): string {
     .join("")}</ul>`;
 }
 
-/** Vers la boutique, a la reception d'une reservation click & collect. */
-export function boutiqueInterne(d: DemandeBoutique, recuLe: string): string {
+/**
+ * Vers la boutique, a la reception d'une reservation click & collect.
+ *
+ * `enregistree` a false : la base etait injoignable, ce courriel est la seule
+ * trace de la demande. Pas de bouton back office, elle n'y figure pas.
+ */
+export function boutiqueInterne(d: DemandeBoutique, recuLe: string, enregistree = true): string {
   return enveloppe({
     titre: "Nouvelle reservation click & collect",
     preheader: `${d.prenom} ${d.nom} — ${d.articles.split("\n").filter(Boolean).length} article(s)`,
     corps:
       paragraphe(`Recue le ${escapeHtml(recuLe)}.`) +
+      (enregistree ? "" : avertissementNonEnregistree()) +
       encadre(articlesEnListe(d.articles)) +
       details(
         ligne("Prenom et nom", `${d.prenom} ${d.nom}`) +
@@ -203,7 +218,7 @@ export function boutiqueInterne(d: DemandeBoutique, recuLe: string): string {
           ligne("Retrait souhaite", dateEnClair(d.date_retrait) || "—") +
           ligne("Creneau souhaite", d.creneau || "—")
       ) +
-      bouton("Traiter dans le back office", `${SITE}/admin/demandes`) +
+      (enregistree ? bouton("Traiter dans le back office", `${SITE}/admin/demandes`) : "") +
       mentionDiscrete(`Repondre a ce message ecrit directement a ${escapeHtml(d.email)}.`),
   });
 }

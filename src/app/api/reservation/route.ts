@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
+import { enregistrerDemande } from "@/lib/enregistrerDemande";
 import { guardFormSubmission } from "@/lib/formGuard";
 import { isHoneypotFilled } from "@/lib/honeypot";
 import { getResend, mailBcc, mailFrom, mailTo } from "@/lib/email";
@@ -27,6 +28,78 @@ interface SubmissionRow {
 // n'offre aucune garantie d'unicite, randomUUID en donne une.
 function generateId(): string {
   return crypto.randomUUID();
+}
+
+/** Cree ou met a jour la fiche client, puis ajoute la demande a son historique. */
+async function rattacherAuClient(submission: SubmissionRow): Promise<void> {
+  const now = submission.created_at;
+
+  // Tags automatiques
+  const autoTags = ["prospect"];
+  if (submission.discipline) autoTags.push(submission.discipline.toLowerCase());
+  if (submission.niveau) autoTags.push(submission.niveau.toLowerCase());
+
+  // Upsert client (dedup par email)
+  const { data: existingClients } = await getSupabase()
+    .from("clients")
+    .select("*")
+    .eq("email", submission.email)
+    .limit(1);
+
+  let clientId: string;
+
+  if (existingClients && existingClients.length > 0) {
+    const client = existingClients[0];
+    clientId = client.id;
+
+    const updatedDisciplines = Array.from(new Set([...client.disciplines, submission.discipline]));
+    const updatedTags = Array.from(new Set([...client.tags, ...autoTags]));
+    const newCount = client.nb_reservations + 1;
+    if (newCount >= 3 && !updatedTags.includes("fidèle")) updatedTags.push("fidèle");
+
+    const { error: updateError } = await getSupabase()
+      .from("clients")
+      .update({
+        updated_at: now,
+        last_contact: now,
+        telephone: submission.telephone || client.telephone,
+        disciplines: updatedDisciplines,
+        tags: updatedTags,
+        nb_reservations: newCount,
+      })
+      .eq("id", clientId);
+    if (updateError) throw updateError;
+  } else {
+    clientId = generateId();
+    const { error: insertError } = await getSupabase().from("clients").insert({
+      id: clientId,
+      created_at: now,
+      updated_at: now,
+      prenom: submission.prenom,
+      nom: submission.nom,
+      email: submission.email,
+      telephone: submission.telephone,
+      disciplines: submission.discipline ? [submission.discipline] : [],
+      tags: autoTags,
+      nb_reservations: 1,
+      last_contact: now,
+    });
+    if (insertError) throw insertError;
+  }
+
+  // Insérer la réservation liée au client
+  const { error: resError } = await getSupabase().from("reservations").insert({
+    id: generateId(),
+    client_id: clientId,
+    submission_id: submission.id,
+    created_at: now,
+    discipline: submission.discipline,
+    prestation: submission.prestation,
+    niveau: submission.niveau,
+    date_souhaitee: submission.date_souhaitee,
+    message: submission.message,
+  });
+  if (resError) throw resError;
 }
 
 // ─── Handler POST ─────────────────────────────────────────────────────────────
@@ -74,114 +147,66 @@ export async function POST(req: NextRequest) {
     };
 
     // 1. Insérer la submission brute
-    const { error: subError } = await getSupabase().from("submissions").insert(submission);
-    if (subError) throw subError;
+    const enregistree = await enregistrerDemande("submissions", { ...submission });
 
-    // 2. Tags automatiques
-    const autoTags = ["prospect"];
-    if (submission.discipline) autoTags.push(submission.discipline.toLowerCase());
-    if (submission.niveau) autoTags.push(submission.niveau.toLowerCase());
-
-    // 3. Upsert client (dedup par email)
-    const { data: existingClients } = await getSupabase()
-      .from("clients")
-      .select("*")
-      .eq("email", submission.email)
-      .limit(1);
-
-    let clientId: string;
-
-    if (existingClients && existingClients.length > 0) {
-      const client = existingClients[0];
-      clientId = client.id;
-
-      const updatedDisciplines = Array.from(new Set([...client.disciplines, submission.discipline]));
-      const updatedTags = Array.from(new Set([...client.tags, ...autoTags]));
-      const newCount = client.nb_reservations + 1;
-      if (newCount >= 3 && !updatedTags.includes("fidèle")) updatedTags.push("fidèle");
-
-      const { error: updateError } = await getSupabase()
-        .from("clients")
-        .update({
-          updated_at: now,
-          last_contact: now,
-          telephone: submission.telephone || client.telephone,
-          disciplines: updatedDisciplines,
-          tags: updatedTags,
-          nb_reservations: newCount,
-        })
-        .eq("id", clientId);
-      if (updateError) throw updateError;
-    } else {
-      clientId = generateId();
-      const { error: insertError } = await getSupabase().from("clients").insert({
-        id: clientId,
-        created_at: now,
-        updated_at: now,
-        prenom: submission.prenom,
-        nom: submission.nom,
-        email: submission.email,
-        telephone: submission.telephone,
-        disciplines: submission.discipline ? [submission.discipline] : [],
-        tags: autoTags,
-        nb_reservations: 1,
-        last_contact: now,
-      });
-      if (insertError) throw insertError;
+    // 2. Fiche client et historique. Le back office travaille sur `submissions` :
+    // un echec ici ne perd pas la demande, et ne doit pas pousser le visiteur a
+    // la renvoyer.
+    if (enregistree) {
+      try {
+        await rattacherAuClient(submission);
+      } catch (err) {
+        console.error("[reservation] fiche client:", err);
+      }
     }
 
-    // 4. Insérer la réservation liée au client
-    const { error: resError } = await getSupabase().from("reservations").insert({
-      id: generateId(),
-      client_id: clientId,
-      submission_id: submissionId,
-      created_at: now,
-      discipline: submission.discipline,
-      prestation: submission.prestation,
-      niveau: submission.niveau,
-      date_souhaitee: submission.date_souhaitee,
-      message: submission.message,
-    });
-    if (resError) throw resError;
-
-    // 5. Notifications
+    // 3. Notifications
     //
     // Deux envois : le bordereau vers la boutique, l'accuse de reception vers
     // le client. Chacun dans son propre try — une adresse client qui rebondit
     // ne doit pas priver la boutique de sa notification.
     //
-    // Un echec n'interrompt rien : la demande est deja enregistree, et faire
+    // Un echec n'interrompt rien si la demande est deja enregistree : faire
     // echouer la requete ici pousserait le visiteur a resoumettre, donc a
-    // creer un doublon.
+    // creer un doublon. Si elle ne l'est pas, le courriel a la boutique est la
+    // seule trace restante et son echec fait echouer la requete. Le SDK Resend
+    // renvoie ses refus dans `error`, il ne les leve pas.
     const recuLe = new Date(now).toLocaleString("fr-FR", { timeZone: "America/Martinique" });
     const pourModele = { ...submission, id: submissionId };
 
+    let boutiquePrevenue = false;
     try {
       const copiesCachees = mailBcc();
-      await getResend().emails.send({
+      const { error } = await getResend().emails.send({
         from: mailFrom(),
         to: mailTo(),
         // Champ omis si aucune copie n'est configuree : Resend refuse un tableau vide.
         ...(copiesCachees.length ? { bcc: copiesCachees } : {}),
         replyTo: submission.email,
-        subject: `Nouvelle demande — ${submission.discipline} — ${submission.prenom} ${submission.nom}`,
-        html: ecoleInterne(pourModele, recuLe),
+        subject: `${enregistree ? "" : "[A noter] "}Nouvelle demande — ${submission.discipline} — ${submission.prenom} ${submission.nom}`,
+        html: ecoleInterne(pourModele, recuLe, enregistree),
       });
+      if (error) throw error;
+      boutiquePrevenue = true;
     } catch (emailErr) {
       console.error("[reservation] email interne:", emailErr);
     }
 
+    if (!enregistree && !boutiquePrevenue) {
+      return NextResponse.json({ error: "Erreur serveur." }, { status: 500 });
+    }
+
     try {
-      await getResend().emails.send({
+      const { error } = await getResend().emails.send({
         from: mailFrom(),
         to: submission.email,
         subject: `Votre demande de ${objetDemande(submission)} — Airfly`,
         html: ecoleAccuse(pourModele),
       });
+      if (error) throw error;
     } catch (emailErr) {
       console.error("[reservation] accuse client:", emailErr);
     }
-
 
     return NextResponse.json({ success: true, id: submissionId });
   } catch (err) {
