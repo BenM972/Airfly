@@ -30,8 +30,17 @@ export default function EcoleIntro() {
             className="text-gray-700 text-lg leading-relaxed mb-5"
             style={{ fontFamily: "var(--font-cormorant)" }}
           >
-            Pas besoin d'être un athlète. Le kitesurf, le wingfoil et le kitefoil sont des sports de finesse
-            avant tout — pas de force. Chez Airfly, on vous le prouve dès la première session.
+            Pas besoin d'être un athlète. Le{" "}
+            <Link href="/kitesurf-martinique" className="text-[#FF0080] underline underline-offset-4">
+              kitesurf
+            </Link>, le{" "}
+            <Link href="/wingfoil-martinique" className="text-[#FF0080] underline underline-offset-4">
+              wingfoil
+            </Link> et le{" "}
+            <Link href="/kitefoil-martinique" className="text-[#FF0080] underline underline-offset-4">
+              kitefoil
+            </Link>{" "}
+            sont des sports de finesse avant tout — pas de force. Chez Airfly, on vous le prouve dès la première session.
           </p>
           <p
             className="text-gray-700 text-lg leading-relaxed"

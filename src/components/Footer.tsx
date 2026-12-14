@@ -18,6 +18,7 @@ const coursLinks = [
   { label: "Cours de wingfoil", href: "/wingfoil-martinique" },
   { label: "Cours de kitefoil", href: "/kitefoil-martinique" },
   { label: "Le spot de Pointe Faula", href: "/spot-pointe-faula" },
+  { label: "Guide des spots de l'île", href: "/guide-kitesurf-martinique" },
 ];
 
 const hours = [

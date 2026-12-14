@@ -19,7 +19,9 @@ const cormorant = Cormorant_Garamond({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://airfly972.com";
 
-const TITLE = "Airfly — École de kitesurf & wingfoil, Pointe Faula, Martinique";
+// Le sujet d'abord, la marque ensuite : le site est deja 1er sur son nom et
+// autour de la 11e place sur "kitesurf martinique" (Search Console, 14/12/2026).
+const TITLE = "École de kitesurf et wingfoil en Martinique — Airfly";
 const DESCRIPTION =
   "École de glisse et surf shop à Pointe Faula, Le Vauclin (Martinique). Cours de kitesurf, wingfoil et kitefoil avec moniteurs diplômés, matériel et textile en boutique.";
 

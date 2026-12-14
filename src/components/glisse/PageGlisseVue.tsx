@@ -161,6 +161,13 @@ export default function PageGlisseVue({ page }: { page: PageGlisse }) {
                 {s.paragraphes.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
                 ))}
+                {s.liens?.map((l) => (
+                  <p key={l.href}>
+                    <Link href={l.href} className="text-[#FF0080] underline underline-offset-4">
+                      {l.label}
+                    </Link>
+                  </p>
+                ))}
               </div>
             </section>
           ))}

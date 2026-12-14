@@ -67,6 +67,7 @@ ${fermetureBloc}
 - [Cours de kitefoil](${SITE_URL}/kitefoil-martinique) : cours solo et duo, foil tracte.
 - [Location de materiel](${SITE_URL}/location-kitesurf-wingfoil-martinique) : grille de location, packs, conditions, demande en ligne.
 - [Le spot de Pointe Faula](${SITE_URL}/spot-pointe-faula) : eau, fond, vent, saison, securite.
+- [Guide du kitesurf en Martinique](${SITE_URL}/guide-kitesurf-martinique) : spots de l'ile, niveau demande, saison, vent.
 - [Surf shop](${SITE_URL}/shop) : materiel de kitesurf et de wingfoil, textile de glisse, soins solaires.
 
 ## Horaires

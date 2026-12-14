@@ -17,7 +17,12 @@ import type { Discipline } from "./tarifs";
  * Les prix ne sont jamais ecrits ici : la page les lit dans tarifs.ts.
  */
 
-export type Section = { titre: string; paragraphes: string[] };
+export type Section = {
+  titre: string;
+  paragraphes: string[];
+  /** Liens internes affiches sous le texte. */
+  liens?: { href: string; label: string }[];
+};
 export type Question = { question: string; reponse: string };
 
 export type PageGlisse = {
@@ -97,9 +102,9 @@ export const pagesGlisse: PageGlisse[] = [
     slug: "wingfoil-martinique",
     discipline: "Wingfoil",
     service: "Cours de wingfoil",
-    titre: "Cours de wingfoil en Martinique, Pointe Faula",
+    titre: "Wingfoil en Martinique : cours et initiation",
     description:
-      "Cours de wingfoil au Vauclin, sur le lagon de Pointe Faula : initiation sur paddle, cours de 2 h à 2 élèves maximum, bateau de sécurité et matériel fourni.",
+      "Wingfoil en Martinique, sur le lagon de Pointe Faula au Vauclin : initiation sur paddle, cours de 2 h à 2 élèves maximum, location de wing et foil sur place.",
     h1: "Cours de wingfoil en Martinique",
     surtitre: "Pointe Faula — Le Vauclin",
     accroche:
@@ -122,15 +127,40 @@ export const pagesGlisse: PageGlisse[] = [
         ],
       },
       {
-        titre: "Les formules",
+        titre: "Comment on apprend",
+        paragraphes: [
+          "La progression suit en général quatre temps. On apprend d'abord à tenir l'aile, à la lever et à doser sa puissance. On la reprend ensuite sur un support stable, à genoux puis debout, pour avancer, s'arrêter et changer de direction.",
+          "Vient alors le foil : la planche accélère, se soulève, et il faut trouver l'équilibre pour la garder à hauteur. Les virages et les changements de bord en vol se travaillent en dernier.",
+          "Venir du kitesurf, de la planche à voile ou du surf aide à sentir le vent ou l'équilibre, mais ce n'est pas nécessaire : l'initiation est ouverte à tous les niveaux.",
+        ],
+      },
+      {
+        titre: "Quelle formule choisir",
         paragraphes: [
           "L'initiation de 1 h 30 se fait sur un paddle avec une aile de wing : la bonne porte d'entrée, tous niveaux. Le cours de 2 heures accueille deux élèves au maximum, et vous pouvez venir seul : les places sont ouvertes à tous. Le cours trio de 3 heures est réservé à un groupe de trois personnes déjà constitué. " +
             ENCADREMENT,
           "Pour travailler l'équilibre sur le foil sans gérer l'aile, le foil tracté derrière bateau est proposé à part.",
         ],
       },
+      {
+        titre: "Louer une wing et un foil",
+        paragraphes: [
+          "Les pratiquants autonomes peuvent louer une wing, un foil ou l'ensemble directement sur le spot, à la demi-journée, à la journée ou à la semaine, sous réserve de matériel disponible.",
+        ],
+        liens: [{ href: "/location-kitesurf-wingfoil-martinique", label: "Tarifs de location de wing et de foil" }],
+      },
     ],
     questions: [
+      {
+        question: "Quelle est la différence entre le wingfoil et le kitesurf ?",
+        reponse:
+          "En wingfoil, l'aile se tient directement à la main et la planche porte un foil. En kitesurf, l'aile vole au bout de lignes et se pilote avec une barre, reliée à un harnais. Le wingfoil demande moins de mise en place ; le kitesurf donne plus de traction.",
+      },
+      {
+        question: "Quand faire du wingfoil en Martinique ?",
+        reponse:
+          "À Pointe Faula, le vent souffle régulièrement entre 12 et 20 nœuds, avec une saison forte de novembre à mai portée par les alizés. L'école enseigne toute l'année, et le foil tracté derrière bateau permet de progresser quand le vent manque.",
+      },
       {
         question: "Peut-on réserver un cours de wingfoil seul ?",
         reponse:
@@ -226,6 +256,97 @@ export const pagesGlisse: PageGlisse[] = [
       },
     ],
     questions: [],
+  },
+  // Guide de l'ile. Spots, niveaux et dangers : uniquement ce que plusieurs
+  // guides publies recoupent (releve du 14/12/2026). Ce qui est contradictoire
+  // ou a source unique n'y figure pas. A faire relire par l'ecole.
+  {
+    slug: "guide-kitesurf-martinique",
+    titre: "Spots de kitesurf en Martinique : le guide",
+    description:
+      "Où faire du kitesurf en Martinique ? Les spots de l'île, du lagon de Pointe Faula aux vagues de Grand'Rivière : niveau demandé, dangers, saison et vent.",
+    h1: "Kitesurf en Martinique, le guide des spots",
+    surtitre: "Spots, saison, niveaux",
+    accroche:
+      "Lagon d'eau plate, vagues du large ou baie ventée : où naviguer en Martinique selon votre niveau, et à quelle période venir.",
+    image: "/hero_materiel.jpg",
+    alt: "Saut en kitesurf devant une plage bordée de cocotiers",
+    sections: [
+      {
+        titre: "Où faire du kitesurf en Martinique",
+        paragraphes: [
+          "La plupart des spots se trouvent sur la côte atlantique et dans le sud de l'île, exposés aux alizés. Pour débuter, le choix le plus simple est Pointe Faula, au Vauclin : un lagon peu profond et sans vague. Cap Chevalier convient aux riders intermédiaires. Anse Trabaud, Le Diamant et Grand'Rivière sont réservés aux pratiquants confirmés.",
+        ],
+      },
+      {
+        titre: "Pointe Faula, Le Vauclin : tous niveaux",
+        paragraphes: [
+          "C'est le spot le plus connu de l'île, et celui où Airfly enseigne. La barrière de corail arrête la houle, l'eau est plate et l'on a pied sur une grande partie de la zone école. Plusieurs écoles y sont installées, et les zones de navigation sont balisées.",
+          "Les débutants y apprennent sans vague ; les autres disposent d'un long lagon pour naviguer et travailler leurs figures.",
+        ],
+        liens: [{ href: "/spot-pointe-faula", label: "Le spot de Pointe Faula en détail" }],
+      },
+      {
+        titre: "Cap Chevalier et Anse Michel, Sainte-Anne : intermédiaire",
+        paragraphes: [
+          "Au sud-est, l'Anse Michel est un spot très venté, bordé par un récif de corail. Les hauts-fonds demandent de l'attention, surtout avec un foil. Il vaut mieux savoir remonter au vent et maîtriser sa trajectoire avant d'y aller.",
+        ],
+      },
+      {
+        titre: "Anse Trabaud, Sainte-Anne : confirmé, vagues",
+        paragraphes: [
+          "Sans barrière de corail, l'anse reçoit la houle : c'est un spot de vagues et de sauts, réputé plus venté le matin. Le départ est difficile et le courant pousse vers les falaises. Il est réservé aux kitesurfeurs expérimentés, jamais seuls.",
+        ],
+      },
+      {
+        titre: "Pointe du Bout, Les Trois-Îlets : la baie de Fort-de-France",
+        paragraphes: [
+          "Le vent accélère dans la baie de Fort-de-France, ce qui permet de naviguer sur un vaste plan d'eau. La mise à l'eau depuis le ponton est technique, et beaucoup de riders se font déposer en bateau sur un haut-fond. Les avis divergent sur le niveau demandé : renseignez-vous sur place avant d'y aller.",
+        ],
+      },
+      {
+        titre: "Le Diamant et Grand'Rivière : experts",
+        paragraphes: [
+          "Au Diamant, les vagues et un courant puissant réservent le spot aux très bons riders. À Grand'Rivière, à la pointe nord, le vent se renforce entre la Martinique et la Dominique, la mer est souvent dure et la mise à l'eau délicate.",
+        ],
+      },
+      {
+        titre: "Quand venir : la saison et le vent",
+        paragraphes: [
+          "La période la plus favorable va de décembre à juin, avec les alizés. À Pointe Faula, le vent souffle régulièrement entre 12 et 20 nœuds et la saison forte commence dès novembre. En été et au début de l'automne, il est moins régulier.",
+          "L'eau reste entre 25 et 30 °C toute l'année : un short et un lycra suffisent, sans combinaison.",
+        ],
+      },
+      {
+        titre: "Apprendre ou louer sur place",
+        paragraphes: [
+          "Pour une première fois, mieux vaut un cours sur un spot peu profond, avec un moniteur et un bateau de sécurité. Les pratiquants autonomes peuvent louer leur matériel sur le spot plutôt que de voyager avec.",
+          "Avant de naviguer seul, vérifiez que votre assurance en responsabilité civile couvre le kitesurf, et demandez aux écoles locales les zones autorisées et les conditions du jour.",
+        ],
+        liens: [
+          { href: "/kitesurf-martinique", label: "Cours de kitesurf en Martinique" },
+          { href: "/wingfoil-martinique", label: "Cours de wingfoil en Martinique" },
+          { href: "/location-kitesurf-wingfoil-martinique", label: "Location de matériel à Pointe Faula" },
+        ],
+      },
+    ],
+    questions: [
+      {
+        question: "Quel est le meilleur spot de kitesurf en Martinique pour débuter ?",
+        reponse:
+          "Pointe Faula, au Vauclin. La barrière de corail y casse la houle, l'eau est plate et l'on a pied sur une grande partie de la zone école. C'est aussi là que sont installées plusieurs écoles de kitesurf, dont Airfly.",
+      },
+      {
+        question: "Quel est le meilleur mois pour faire du kitesurf en Martinique ?",
+        reponse:
+          "La saison la plus favorable s'étend de décembre à juin, portée par les alizés. À Pointe Faula, la saison forte va de novembre à mai, avec un vent régulier de 12 à 20 nœuds.",
+      },
+      {
+        question: "Faut-il une combinaison pour le kitesurf en Martinique ?",
+        reponse:
+          "Non. L'eau reste entre 25 et 30 °C toute l'année : on navigue en short et lycra, sans combinaison néoprène.",
+      },
+    ],
   },
 ];
 
